@@ -224,6 +224,48 @@ class StaticGuardTest {
     }
 
     @Test
+    fun lazyItems_haveKeys() {
+        // Every LazyColumn/LazyRow/LazyVerticalGrid items()/itemsIndexed()/
+        // item() call must carry a key so rows survive resorting and selection
+        // without reshuffling. Matches the call's own argument list by
+        // parenthesis depth (string literals stripped first).
+        val callPattern = Regex("""\bitems?(Indexed)?\s*\(""")
+        val literalPattern = Regex(""""([^"\\]|\\.)*"""")
+        val offenders = mutableListOf<String>()
+        for (file in ktFiles()) {
+            val stripped = literalPattern.replace(file.readText(), "\"\"")
+            for (match in callPattern.findAll(stripped)) {
+                var depth = 0
+                var end = -1
+                for (i in match.range.first until stripped.length) {
+                    when (stripped[i]) {
+                        '(' -> depth++
+                        ')' -> {
+                            depth--
+                            if (depth == 0) {
+                                end = i
+                                break
+                            }
+                        }
+                    }
+                }
+                val args = if (end >= 0) {
+                    stripped.substring(match.range.first, end)
+                } else {
+                    ""
+                }
+                if (!args.contains("key =")) {
+                    offenders.add("${relative(file)}: ${match.value.trim()}")
+                }
+            }
+        }
+        assertTrue(
+            "Unkeyed lazy items (add key = { ... }): $offenders",
+            offenders.isEmpty()
+        )
+    }
+
+    @Test
     fun noFeatureToFeatureImports() {
         // Modularization P0 slice: feature packages must not depend on each
         // other (only on model/components/theme/icons/state). FileRow used to

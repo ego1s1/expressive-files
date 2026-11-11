@@ -189,7 +189,10 @@ fun FilterChipRow(
         contentPadding = PaddingValues(horizontal = 16.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        items(options) { option ->
+        items(
+            options,
+            key = { it }
+        ) { option ->
             val isSelected = option in selected
             // Expressive toggle rather than the legacy filter chip: the checked state
             // carries the shape/colour morph the new design system expects.

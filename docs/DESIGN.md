@@ -16,7 +16,7 @@ missing, add it to the theme package — not to the feature package.
 
 ```
 ExpressiveFilesTheme
-├── colorScheme   MaterialTheme.colorScheme (light / dark; true black is a future variant)
+├── colorScheme   MaterialTheme.colorScheme (light / dark; true black is a dark-only variant)
 ├── typography    MaterialTheme.typography (M3 type scale + emphasized weights)
 ├── shapes        MaterialTheme.shapes (M3 shape scale, expressive extensions)
 └── motionScheme  MaterialExpressiveTheme + MotionScheme.expressive()
@@ -112,8 +112,9 @@ Expressive emphasis:
 
 Rules:
 
-- The current theme implements the five baseline tokens above. Do not assume extended
-  shapes exist, and do not use raw `RoundedCornerShape` in a feature.
+- The theme implements the full scale above, including the expressive
+  `largeIncreased` / `extraLargeIncreased` / `extraExtraLarge` steps. Do not
+  use raw `RoundedCornerShape` in a feature.
 - Interactive surfaces use `shapes.*`, not `RoundedCornerShape(12.dp)`.
 - A selected grid tile keeps its shape and changes its container; it does not jump to a
   different silhouette.

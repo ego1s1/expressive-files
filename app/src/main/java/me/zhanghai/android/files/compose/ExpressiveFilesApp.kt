@@ -993,7 +993,6 @@ fun ExpressiveFilesApp(
                         )
                         TwoPaneDetails(
                             file = selectedFiles.firstOrNull(),
-                            context = context,
                             modifier = Modifier
                                 .width(360.dp)
                                 .fillMaxHeight()
@@ -1369,9 +1368,9 @@ private fun ActionRow(
 @Composable
 private fun TwoPaneDetails(
     file: FileItem?,
-    context: Context,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
     Surface(
         modifier = modifier,
         color = MaterialTheme.colorScheme.surface
