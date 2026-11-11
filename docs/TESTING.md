@@ -120,9 +120,9 @@ goldens exist, it becomes the gating golden set.
 | Servers + FTP status | ☐ | ☐ | ☐ |
 | About / licenses | ☐ | ☐ | ☐ |
 
-\* True black only applies when a true-black theme variant is available. The current
-Compose theme exposes light and dark; add the column to the gating set once the
-variant lands.
+\* True black is a dark-only variant (`blackTheme = true`: black background and
+surface with the raised container ramp). Run the dark column twice — once
+standard, once with the variant on.
 
 ### Extended set (nightly or release-candidate)
 
