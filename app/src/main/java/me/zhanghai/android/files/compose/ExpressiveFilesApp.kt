@@ -471,8 +471,17 @@ fun ExpressiveFilesApp(
             // the parallax is released first. Folder-up has no route change (the list
             // stays mounted), so it settles instead.
             var releasedToTransition = true
-            when {
-                textEditorFile != null -> {
+            when (
+                resolveBackDestination(
+                    hasTextEditor = textEditorFile != null,
+                    hasImageViewer = imageViewerFile != null,
+                    hasProperties = propertiesFile != null,
+                    route = route,
+                    hasSelection = selectedCount > 0,
+                    canNavigateUp = canNavigateUp
+                )
+            ) {
+                BackDestination.TEXT_EDITOR -> {
                     releasedToTransition = false
                     if (textEditorDirty) {
                         showDiscardText = true
@@ -481,29 +490,40 @@ fun ExpressiveFilesApp(
                     }
                 }
 
-                imageViewerFile != null -> {
+                BackDestination.IMAGE_VIEWER -> {
                     releasedToTransition = false
                     imageViewerFile = null
                 }
 
-                propertiesFile != null -> {
+                BackDestination.PROPERTIES -> {
                     releasedToTransition = false
                     propertiesFile = null
                 }
 
-                route == ROUTE_SEARCH -> {
+                BackDestination.SEARCH -> {
                     searchQuery = ""
                     viewModel.stopSearching()
                     route = ROUTE_FILES
                 }
 
-                route == ROUTE_ABOUT || route in SettingsSubRoutes -> route = ROUTE_SETTINGS
-                route != ROUTE_FILES -> route = ROUTE_FILES
-                canNavigateUp -> {
+                // Unreachable: this handler is only enabled with an empty
+                // selection. Clearing keeps the mapping total if that gate
+                // ever changes.
+                BackDestination.SELECTION -> {
+                    viewModel.clearSelectedFiles()
+                }
+
+                BackDestination.SETTINGS_HOME -> route = ROUTE_SETTINGS
+                BackDestination.FILES_HOME -> route = ROUTE_FILES
+                BackDestination.FOLDER_UP -> {
                     releasedToTransition = false
                     popListSnapshot()
                     viewModel.navigateUp()
                 }
+
+                // Unreachable while enabled (some branch above always matches);
+                // matches the legacy handler, which had no fallthrough here.
+                BackDestination.NONE -> Unit
             }
             if (releasedToTransition || !motionEnabled) {
                 if (motionEnabled) {
@@ -536,8 +556,17 @@ fun ExpressiveFilesApp(
         propertiesFile != null || selectedCount > 0 || route != ROUTE_FILES ||
         (breadcrumb?.selectedIndex ?: 0) > 0
     BackHandler(enabled = canHandleBack && !predictiveBackEnabled) {
-        when {
-            textEditorFile != null -> {
+        when (
+            resolveBackDestination(
+                hasTextEditor = textEditorFile != null,
+                hasImageViewer = imageViewerFile != null,
+                hasProperties = propertiesFile != null,
+                route = route,
+                hasSelection = selectedCount > 0,
+                canNavigateUp = (breadcrumb?.selectedIndex ?: 0) > 0
+            )
+        ) {
+            BackDestination.TEXT_EDITOR -> {
                 if (textEditorDirty) {
                     showDiscardText = true
                 } else {
@@ -545,18 +574,24 @@ fun ExpressiveFilesApp(
                 }
             }
 
-            imageViewerFile != null -> imageViewerFile = null
-            propertiesFile != null -> propertiesFile = null
-            route == ROUTE_SEARCH -> {
+            BackDestination.IMAGE_VIEWER -> imageViewerFile = null
+            BackDestination.PROPERTIES -> propertiesFile = null
+            BackDestination.SEARCH -> {
                 searchQuery = ""
                 route = ROUTE_FILES
                 viewModel.stopSearching()
             }
 
-            selectedCount > 0 -> viewModel.clearSelectedFiles()
-            route == ROUTE_ABOUT || route in SettingsSubRoutes -> route = ROUTE_SETTINGS
-            route != ROUTE_FILES -> route = ROUTE_FILES
-            else -> {
+            BackDestination.SELECTION -> viewModel.clearSelectedFiles()
+            BackDestination.SETTINGS_HOME -> route = ROUTE_SETTINGS
+            BackDestination.FILES_HOME -> route = ROUTE_FILES
+            BackDestination.FOLDER_UP -> {
+                popListSnapshot()
+                viewModel.navigateUp()
+            }
+            // Unreachable while enabled (the enable flag implies some branch
+            // above matches); preserved from the legacy fallthrough.
+            BackDestination.NONE -> {
                 popListSnapshot()
                 viewModel.navigateUp()
             }

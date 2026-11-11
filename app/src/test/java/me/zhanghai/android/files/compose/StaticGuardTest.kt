@@ -347,6 +347,25 @@ class StaticGuardTest {
     }
 
     @Test
+    fun backHandlers_routeThroughResolver() {
+        // NavHost prep: both back handlers must decide via resolveBackDestination
+        // rather than duplicating the priority when(). Exactly two call sites
+        // (predictive + fallback); the legacy inline whens are gone.
+        val file = composeDir().resolve("ExpressiveFilesApp.kt")
+        assertTrue("Missing shell: ${file.path}", file.isFile)
+        val count = Regex("resolveBackDestination\\(").findAll(file.readText()).toList().size
+        assertEquals(
+            "Expected exactly the predictive + fallback resolver calls, found $count",
+            2,
+            count
+        )
+        assertTrue(
+            "Legacy inline back when() must be gone.",
+            !file.readText().contains("route == ROUTE_ABOUT || route in SettingsSubRoutes -> route = ROUTE_SETTINGS")
+        )
+    }
+
+    @Test
     fun listItems_useOnClickOverload() {
         // M3 1.5 deprecation hygiene: ListItem rows must use the onClick
         // overload (semantics + ripple for free) instead of wrapping ListItem
