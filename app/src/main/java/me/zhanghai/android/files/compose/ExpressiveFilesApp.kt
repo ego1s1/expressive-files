@@ -770,16 +770,8 @@ fun ExpressiveFilesApp(
                 onInfo = { propertiesFile = imageViewer }
             )
         } else if (properties != null) {
-            val propertiesState = remember(properties) {
-                buildPropertiesUiState(context, properties)
-            }
-            var propertiesTab by remember(properties) { mutableIntStateOf(0) }
-            PropertiesScreen(
-                state = propertiesState.copy(selectedTab = propertiesTab),
-                onTabSelected = { propertiesTab = it },
-                onCopy = { value ->
-                    copyTextToClipboard(context, "value", value)
-                },
+            PropertiesPane(
+                file = properties,
                 onBack = { propertiesFile = null }
             )
         } else AnimatedContent(
@@ -1442,14 +1434,8 @@ private fun TwoPaneDetails(
                 body = stringResource(R.string.compose_select_item)
             )
         } else {
-            val twoPaneState = remember(file) { buildPropertiesUiState(context, file) }
-            var twoPaneTab by remember(file) { mutableIntStateOf(0) }
-            PropertiesScreen(
-                state = twoPaneState.copy(selectedTab = twoPaneTab),
-                onTabSelected = { twoPaneTab = it },
-                onCopy = { value ->
-                    copyTextToClipboard(context, "value", value)
-                },
+            PropertiesPane(
+                file = file,
                 onBack = {},
                 showBackButton = false
             )
@@ -1462,6 +1448,31 @@ private fun copyTextToClipboard(context: Context, label: String, value: String) 
         Context.CLIPBOARD_SERVICE
     ) as ClipboardManager
     clipboard.setPrimaryClip(ClipData.newPlainText(label, value))
+}
+
+/**
+ * Properties browser bound to one file: builds the tabbed UI once per file
+ * and holds the selected tab next to it. Both the overlay and the two-pane
+ * detail slot share this so tab state cannot drift between the two hosts.
+ */
+@Composable
+private fun PropertiesPane(
+    file: FileItem,
+    onBack: () -> Unit,
+    showBackButton: Boolean = true
+) {
+    val context = LocalContext.current
+    val baseState = remember(file) { buildPropertiesUiState(context, file) }
+    var tab by remember(file) { mutableIntStateOf(0) }
+    PropertiesScreen(
+        state = baseState.copy(selectedTab = tab),
+        onTabSelected = { tab = it },
+        onCopy = { value ->
+            copyTextToClipboard(context, "value", value)
+        },
+        onBack = onBack,
+        showBackButton = showBackButton
+    )
 }
 
 private fun buildPropertiesUiState(context: Context, file: FileItem): PropertiesUiState {
