@@ -69,7 +69,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -138,6 +137,7 @@ import me.zhanghai.android.files.compose.model.SettingsItemKind
 import me.zhanghai.android.files.compose.model.SettingsItemUi
 import me.zhanghai.android.files.compose.state.NavigationStateBuilder
 import me.zhanghai.android.files.compose.state.SettingsStateBuilder
+import me.zhanghai.android.files.compose.state.SnapshotHistory
 import me.zhanghai.android.files.compose.state.applySettingChoice
 import me.zhanghai.android.files.compose.state.applySettingSwitch
 import me.zhanghai.android.files.compose.state.mapFileListState
@@ -405,17 +405,16 @@ fun ExpressiveFilesApp(
 
     // Snapshot stack of the lists we descended from. A folder-up gesture has no route
     // change and the folder we leave is still the mounted one, so this is the only
-    // source of a real "reveal the parent" preview during the drag.
-    val listHistory = remember { mutableStateListOf<FileListUiState>() }
+    // source of a real "reveal the parent" preview during the drag. Bounded to
+    // SnapshotHistory.MAX_SNAPSHOTS so long sessions cannot grow it without limit.
+    val history = remember { SnapshotHistory<FileListUiState>() }
 
     fun pushListSnapshot() {
-        listHistory.add(uiState)
+        history.push(uiState)
     }
 
     fun popListSnapshot() {
-        if (listHistory.isNotEmpty()) {
-            listHistory.removeAt(listHistory.lastIndex)
-        }
+        history.pop()
     }
 
     val navigationState = remember(route, currentPath) {
@@ -535,7 +534,7 @@ fun ExpressiveFilesApp(
                 if (motionEnabled) {
                     // Parent preview rises to full size, then hands over to the real
                     // screen once it is indistinguishable from it.
-                    settlingPreview = listHistory.lastOrNull() ?: settlingPreview
+                    settlingPreview = history.peek() ?: settlingPreview
                     revealScope.launch {
                         revealSettle.animateTo(1f, ExpressiveMotion.bouncy())
                         revealSettle.snapTo(0f)
@@ -635,7 +634,7 @@ fun ExpressiveFilesApp(
             val livePreview: FileListUiState? =
                 if (motionEnabled && predictiveBackEnabled && backProgress.value > 0.001f) {
                     when {
-                        route == ROUTE_FILES && canNavigateUp -> listHistory.lastOrNull()
+                        route == ROUTE_FILES && canNavigateUp -> history.peek()
                         else -> null
                     }
                 } else {
