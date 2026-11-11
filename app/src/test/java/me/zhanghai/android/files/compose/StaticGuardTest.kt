@@ -574,6 +574,28 @@ class StaticGuardTest {
     }
 
     @Test
+    fun featurePackages_shipPreviews() {
+        // Contract rule 12: each feature package's main screen ships a
+        // @Preview so visual regressions surface in review. A package with
+        // no preview file fails here until one is added.
+        val featuresDir = composeDir().resolve("features")
+        assertTrue("Missing features dir: ${featuresDir.path}", featuresDir.isDirectory)
+        val offenders = featuresDir.listFiles()!!
+            .filter { it.isDirectory }
+            .filter { dir ->
+                !dir.walkTopDown().any { f ->
+                    f.isFile && f.extension == "kt" &&
+                        f.readText().contains("@Preview")
+                }
+            }
+            .map { it.name }
+        assertTrue(
+            "Feature packages without any @Preview (add one per rule 12): $offenders",
+            offenders.isEmpty()
+        )
+    }
+
+    @Test
     fun icons_stayWithinAllowlistOutsideSettingsBuilder() {
         // Icon contract P1 slice: feature/components/theme code may only use
         // the baseline allowlist in docs/COMPOSE_CONTRACT.md (core vectors +
