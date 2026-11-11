@@ -48,7 +48,10 @@ fun SettingsScreen(
     onAbout: () -> Unit
 ) {
     val query = state.query.trim()
-    val sections = filterSettings(state.sections, query)
+    // No local filtering: SettingsStateBuilder.build() already narrowed sections
+    // by title, summary and value label. A second pass here would drop
+    // value-label-only matches, so the screen renders the state as received.
+    val sections = state.sections
     val listState = rememberLazyListState()
     LaunchedEffect(query) {
         if (query.isNotEmpty()) {
@@ -118,22 +121,6 @@ fun SettingsScreen(
                 }
             }
         }
-    }
-}
-
-private fun filterSettings(
-    sections: List<SettingsSectionUi>,
-    query: String
-): List<SettingsSectionUi> {
-    if (query.isEmpty()) {
-        return sections
-    }
-    return sections.mapNotNull { section ->
-        val items = section.items.filter { item ->
-            item.title.contains(query, ignoreCase = true) ||
-                item.summary?.contains(query, ignoreCase = true) == true
-        }
-        if (items.isEmpty()) null else section.copy(items = items)
     }
 }
 
