@@ -405,10 +405,14 @@ fun ExpressiveFilesApp(
     }
 
     // The settings search is scoped to a visit: leaving the screen clears it so
-    // returning never lands on a stale "no settings found" filter.
+    // returning never lands on a stale "no settings found" filter. The tick
+    // bump also picks up edits made in external activities (storage add/edit
+    // launch legacy screens with no result contract), which no inline
+    // onXxx handler can observe.
     LaunchedEffect(route) {
         if (route == ROUTE_SETTINGS) {
             settingsQuery = ""
+            settingsTick++
         }
     }
 
