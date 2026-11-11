@@ -224,6 +224,36 @@ class StaticGuardTest {
     }
 
     @Test
+    fun noFeatureToFeatureImports() {
+        // Modularization P0 slice: feature packages must not depend on each
+        // other (only on model/components/theme/icons/state). FileRow used to
+        // live in features.filelist while search imported it; it now lives in
+        // components. Any new cross-feature import fails here.
+        val featuresDir = composeDir().resolve("features")
+        assertTrue("Missing features dir: ${featuresDir.path}", featuresDir.isDirectory)
+        val importPattern = Regex(
+            """^import\s+me\.zhanghai\.android\.files\.compose\.features\.(\w+)""",
+            RegexOption.MULTILINE
+        )
+        val offenders = mutableListOf<String>()
+        featuresDir.walkTopDown()
+            .filter { it.isFile && it.extension == "kt" }
+            .forEach { file ->
+                val own = featuresDir.toURI().relativize(file.toURI()).path
+                    .substringBefore('/')
+                importPattern.findAll(file.readText()).forEach { match ->
+                    if (match.groupValues[1] != own) {
+                        offenders.add("$own/${file.name}: ${match.value}")
+                    }
+                }
+            }
+        assertTrue(
+            "Cross-feature imports (move the shared unit to components/): $offenders",
+            offenders.isEmpty()
+        )
+    }
+
+    @Test
     fun composeIo_useInjectedDispatchers() {
         // Non-VM dispatcher P0 slice: the Compose shell inlined
         // withContext(Dispatchers.IO) reads; the IO now lives in

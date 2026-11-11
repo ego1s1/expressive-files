@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import me.zhanghai.android.files.R
+import me.zhanghai.android.files.compose.components.FileRow
 import me.zhanghai.android.files.compose.components.rememberDebouncedLoading
 import me.zhanghai.android.files.compose.model.BreadcrumbUi
 import me.zhanghai.android.files.compose.model.FileEntryUi

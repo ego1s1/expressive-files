@@ -3,7 +3,7 @@
  * All Rights Reserved.
  */
 
-package me.zhanghai.android.files.compose.features.filelist
+package me.zhanghai.android.files.compose.components
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -49,7 +49,9 @@ private const val LIST_ICON_SIZE_DP = 40
 /**
  * A single list-mode row for [entry].
  *
- * The row is intentionally dumb: selection, opening and menus are all driven by the caller.
+ * Shared by the file list and search results; lives in `components` so no
+ * feature package depends on another. The row is intentionally dumb: selection,
+ * opening and menus are all driven by the caller.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable

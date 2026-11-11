@@ -57,7 +57,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.compose.components.rememberDebouncedLoading
-import me.zhanghai.android.files.compose.features.filelist.FileRow
+import me.zhanghai.android.files.compose.components.FileRow
 import me.zhanghai.android.files.compose.model.FileEntryUi
 import me.zhanghai.android.files.compose.model.FileListUiState
 
