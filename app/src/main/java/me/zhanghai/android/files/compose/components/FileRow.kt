@@ -33,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
@@ -40,8 +41,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import coil.Coil
 import coil.compose.AsyncImage
 import me.zhanghai.android.files.R
+import me.zhanghai.android.files.coil.ThumbnailPath
 import me.zhanghai.android.files.compose.model.FileEntryUi
 
 private const val LIST_ROW_HEIGHT_DP = 72
@@ -192,7 +195,12 @@ internal fun FileEntryIcon(
         )
     } else {
         AsyncImage(
-            model = thumbnailKey,
+            // Wrapped model so only ThumbnailPathFetcher claims it; the app
+            // singleton carries the registered fetchers. Placeholder and error
+            // both fall back to the icon, so a failed load renders exactly
+            // today's icon UI.
+            model = ThumbnailPath(thumbnailKey),
+            imageLoader = Coil.imageLoader(LocalContext.current),
             contentDescription = null,
             modifier = modifier,
             placeholder = fallback,

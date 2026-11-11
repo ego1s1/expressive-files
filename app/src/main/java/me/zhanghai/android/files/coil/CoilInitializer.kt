@@ -22,7 +22,13 @@ fun initializeCoil() {
                 add(AppIconPackageNameKeyer())
                 add(AppIconPackageNameFetcherFactory(application))
                 add(PathAttributesKeyer())
-                add(PathAttributesFetcher.Factory(application))
+                // Shared with the Compose shell: ThumbnailPathFetcher resolves
+                // absolute local paths back into this pipeline so both UIs
+                // serve identical app icons, video frames and PDF pages.
+                val pathAttributesFetcherFactory = PathAttributesFetcher.Factory(application)
+                add(pathAttributesFetcherFactory)
+                add(ThumbnailPathKeyer())
+                add(ThumbnailPathFetcher.Factory(pathAttributesFetcherFactory))
                 add(
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                         ImageDecoderDecoder.Factory()

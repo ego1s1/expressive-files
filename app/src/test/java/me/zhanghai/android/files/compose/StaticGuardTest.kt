@@ -374,6 +374,10 @@ class StaticGuardTest {
             text.contains("AsyncImage(")
         )
         assertTrue(
+            "FileRow must route through the wrapper model only ThumbnailPathFetcher claims.",
+            text.contains("ThumbnailPath(")
+        )
+        assertTrue(
             "FileRow must fall back to the icon when the load fails.",
             text.contains("error =")
         )
