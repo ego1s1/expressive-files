@@ -32,13 +32,11 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -47,6 +45,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import me.zhanghai.android.files.compose.components.ExpressiveSheet
+import me.zhanghai.android.files.compose.components.RequestInitialFocus
 import me.zhanghai.android.files.R
 
 /**
@@ -120,11 +119,7 @@ private fun CreateEntrySheetContent(
         stringResource(R.string.file_list_create_file_name_hint)
     }
 
-    // The sheet animates in, so wait for the first frame before claiming focus.
-    LaunchedEffect(Unit) {
-        withFrameNanos { }
-        focusRequester.requestFocus()
-    }
+    RequestInitialFocus(focusRequester)
 
     fun submit() {
         touched = true

@@ -6,6 +6,7 @@
 package me.zhanghai.android.files.compose.features.operations
 
 import me.zhanghai.android.files.R
+import me.zhanghai.android.files.compose.components.RequestInitialFocus
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -18,13 +19,11 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -81,11 +80,7 @@ fun RenameDialog(
     )
     val showError = touched && error != null
 
-    // The dialog window attaches after the first frame, so wait before claiming focus.
-    LaunchedEffect(Unit) {
-        withFrameNanos { }
-        focusRequester.requestFocus()
-    }
+    RequestInitialFocus(focusRequester)
 
     fun submit() {
         touched = true

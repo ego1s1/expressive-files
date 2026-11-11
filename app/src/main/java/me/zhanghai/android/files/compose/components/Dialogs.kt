@@ -21,6 +21,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -28,6 +29,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import me.zhanghai.android.files.R
+
+/**
+ * Claims focus once the dialog/sheet window has attached. The container
+ * animates in, so callers must wait for the first frame instead of
+ * requesting focus during initial composition.
+ */
+@Composable
+internal fun RequestInitialFocus(focusRequester: FocusRequester) {
+    LaunchedEffect(Unit) {
+        withFrameNanos { }
+        focusRequester.requestFocus()
+    }
+}
 
 /** Confirmation dialog with an optional destructive confirm action. */
 @Composable
@@ -107,9 +121,7 @@ fun TextInputDialog(
         }
     }
 
-    LaunchedEffect(Unit) {
-        focusRequester.requestFocus()
-    }
+    RequestInitialFocus(focusRequester)
 
     AlertDialog(
         onDismissRequest = onDismiss,
