@@ -774,8 +774,7 @@ fun ExpressiveFilesApp(
                 state = remember(properties) { buildPropertiesUiState(context, properties) },
                 onTabSelected = {},
                 onCopy = { value ->
-                    val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                    clipboard.setPrimaryClip(ClipData.newPlainText("value", value))
+                    copyTextToClipboard(context, "value", value)
                 },
                 onBack = { propertiesFile = null }
             )
@@ -1278,8 +1277,7 @@ fun ExpressiveFilesApp(
                 actionTarget = null
             },
             onCopyPath = {
-                val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                clipboard.setPrimaryClip(ClipData.newPlainText("path", file.path.toString()))
+                copyTextToClipboard(context, "path", file.path.toString())
                 actionTarget = null
             },
             onProperties = {
@@ -1444,16 +1442,20 @@ private fun TwoPaneDetails(
                 state = remember(file) { buildPropertiesUiState(context, file) },
                 onTabSelected = {},
                 onCopy = { value ->
-                    val clipboard = context.getSystemService(
-                        Context.CLIPBOARD_SERVICE
-                    ) as ClipboardManager
-                    clipboard.setPrimaryClip(ClipData.newPlainText("value", value))
+                    copyTextToClipboard(context, "value", value)
                 },
                 onBack = {},
                 showBackButton = false
             )
         }
     }
+}
+
+private fun copyTextToClipboard(context: Context, label: String, value: String) {
+    val clipboard = context.getSystemService(
+        Context.CLIPBOARD_SERVICE
+    ) as ClipboardManager
+    clipboard.setPrimaryClip(ClipData.newPlainText(label, value))
 }
 
 private fun buildPropertiesUiState(context: Context, file: FileItem): PropertiesUiState {
