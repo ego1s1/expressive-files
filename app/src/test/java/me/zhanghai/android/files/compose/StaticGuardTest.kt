@@ -555,6 +555,27 @@ class StaticGuardTest {
     }
 
     @Test
+    fun routePaths_useConstants() {
+        // Route-string P0 slice: sub-route paths must come from the ROUTE_*
+        // constants in BackNavigation.kt, not string literals. Two sites
+        // (pill destinations, legacy standard-dirs entry) hardcoded them
+        // before consolidation; a new literal fails here.
+        val base = composeDir().parentFile
+        val literal = Regex(""""settings/""")
+        val offenders = base.walkTopDown()
+            .filter { it.isFile && it.extension == "kt" }
+            .filter { it.name != "BackNavigation.kt" }
+            .filter { literal.containsMatchIn(it.readText()) }
+            .map { it.relativeTo(base).path }
+            .toList()
+        assertTrue(
+            "Hardcoded settings/* route path (use the ROUTE_* constant " +
+                "from BackNavigation.kt): $offenders",
+            offenders.isEmpty()
+        )
+    }
+
+    @Test
     fun composeFiles_stayWithinContractSizeLimit() {
         // Contract rule 11 (~400 lines/file): keeps feature/state/components
         // units reviewable and forces early splits before they accrete. The
