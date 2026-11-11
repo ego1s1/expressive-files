@@ -6,6 +6,8 @@
 package me.zhanghai.android.files.compose.features.filelist
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -38,6 +40,7 @@ import me.zhanghai.android.files.R
 import me.zhanghai.android.files.compose.model.FileListUiState
 import me.zhanghai.android.files.compose.theme.ExpressiveAccelerateEasing
 import me.zhanghai.android.files.compose.theme.ExpressiveDecelerateEasing
+import me.zhanghai.android.files.compose.theme.rememberMotionEnabled
 
 private val TOP_BAR_MIN_HEIGHT = 64.dp
 
@@ -55,6 +58,7 @@ fun FileListTopBar(
     modifier: Modifier = Modifier
 ) {
     val colorScheme = MaterialTheme.colorScheme
+    val motionEnabled = rememberMotionEnabled()
     val title = state.title.ifBlank { stringResource(R.string.file_list_title) }
     val subtitle = state.subtitle
 
@@ -94,8 +98,12 @@ fun FileListTopBar(
                 AnimatedContent(
                     targetState = title to subtitle,
                     transitionSpec = {
-                        fadeIn(tween(150, easing = ExpressiveDecelerateEasing)) togetherWith
-                            fadeOut(tween(120, easing = ExpressiveAccelerateEasing))
+                        if (motionEnabled) {
+                            fadeIn(tween(150, easing = ExpressiveDecelerateEasing)) togetherWith
+                                fadeOut(tween(120, easing = ExpressiveAccelerateEasing))
+                        } else {
+                            EnterTransition.None togetherWith ExitTransition.None
+                        }
                     },
                     label = "fileListChrome"
                 ) { (animatedTitle, animatedSubtitle) ->
