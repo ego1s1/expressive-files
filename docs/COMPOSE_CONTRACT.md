@@ -15,11 +15,14 @@ Read this before writing code. This is a parallel build: **file ownership is str
   (extended set is required for the settings iconography in
   `compose/state/SettingsStateBuilder.kt`; R8 strips unused vectors in release)
 - `io.coil-kt:coil-compose` (BOM-managed, same 2.7.0 as the View-system Coil
-  artifacts): renders file thumbnails in `components/FileEntryIcon` via the
-  default Coil fetchers, with the file-type icon as placeholder *and* error
-  fallback — so a failed load renders exactly today's icon UI. APK / video /
-  PDF parity with the legacy `PathAttributesFetcher` (app icon, video frame,
-  PDF page) is explicitly out of scope and tracked as a follow-up.
+  artifacts): renders file thumbnails in `components/FileEntryIcon` via a
+  `coil/ThumbnailPath` wrapper model claimed only by `ThumbnailPathFetcher`,
+  which resolves the path back into the shared `PathAttributesFetcher` pipeline
+  — so Compose serves the same app icons, video frames and PDF pages as the
+  legacy list. The app singleton is installed once in `initializeCoil` (wired
+  via `AppInitializers`) and `FileEntryIcon` uses it via
+  `Coil.imageLoader(context)`, with the file-type icon as placeholder *and*
+  error fallback — so a failed load renders exactly today's icon UI.
 - Existing app: `me.zhanghai.android.files` (namespace/R). New code lives in
   `me.zhanghai.android.files.compose.*`.
 
@@ -45,7 +48,7 @@ Read this before writing code. This is a parallel build: **file ownership is str
    The extended artifact is allowed for the settings iconography in
    `compose/state/SettingsStateBuilder.kt` only; do not pull new extended icons
    into feature packages without a decision record. Baseline allowlist:
-   Add, ArrowBack (AutoMirrored), Check, Close, Delete, Edit, Folder, Home, Info,
+   Add, ArrowBack (AutoMirrored), Check, Clear, Close, Delete, Edit, Folder, Home, Info,
    KeyboardArrowDown, KeyboardArrowRight (AutoMirrored), List, MoreVert, Person,
    Refresh, Search, Settings, Share, Warning.
 7. Compose screens are **stateless**: `state` + lambda callbacks. No ViewModel,

@@ -188,10 +188,12 @@ fun FileRow(
  * Loads the model-provided thumbnail with Coil, falling back to the file-type icon.
  *
  * When [entry.thumbnailKey] is null (directories, unsupported types) the icon renders
- * directly, exactly as before. Otherwise Coil loads the path with the default fetchers
- * (local files and `content://` documents resolve; anything else fails fast) and the
- * same icon is used as both placeholder and error fallback, so a failed load renders
- * exactly the icon UI. The icon is decorative: the entry name right next to it is the
+ * directly, exactly as before. Otherwise Coil loads a [ThumbnailPath] wrapper through
+ * the app singleton (see `initializeCoil`), whose `ThumbnailPathFetcher` resolves the
+ * path back into the shared `PathAttributesFetcher` pipeline — so Compose serves the
+ * same app icons, video frames and PDF pages as the legacy list. The same icon is
+ * used as both placeholder and error fallback, so a failed load renders exactly the
+ * icon UI. The icon is decorative: the entry name right next to it is the
  * accessible label.
  */
 @Composable
