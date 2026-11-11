@@ -56,10 +56,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -124,6 +122,7 @@ import me.zhanghai.android.files.compose.components.ConfirmDialog
 import me.zhanghai.android.files.compose.components.EmptyState
 import me.zhanghai.android.files.compose.components.LoadingState
 import me.zhanghai.android.files.compose.model.FileLayoutMode
+import me.zhanghai.android.files.compose.components.ExpressiveSheet
 import me.zhanghai.android.files.compose.model.FileListUiState
 import me.zhanghai.android.files.compose.model.PropertiesUiState
 import me.zhanghai.android.files.compose.model.PropertyRowUi
@@ -1358,11 +1357,8 @@ private fun FileActionSheet(
     onProperties: () -> Unit,
     onDismiss: () -> Unit
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+    ExpressiveSheet(
+        onDismiss = onDismiss
     ) {
         Column(modifier = Modifier.fillMaxWidth().padding(bottom = 24.dp)) {
             Text(

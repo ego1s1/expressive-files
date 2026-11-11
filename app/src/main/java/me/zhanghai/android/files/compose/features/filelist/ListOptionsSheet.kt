@@ -14,15 +14,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -30,6 +27,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import me.zhanghai.android.files.compose.components.ExpressiveSheet
 import me.zhanghai.android.files.R
 
 /**
@@ -47,21 +45,13 @@ fun ListOptionsSheet(
     onSelectAll: () -> Unit,
     onToggleLayout: () -> Unit
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    val dismissAfter: (() -> Unit) -> Unit = { action ->
-        action()
-        onDismiss()
-    }
-
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-        contentColor = MaterialTheme.colorScheme.onSurface,
-        // Default expanded shape: 28dp top corners.
-        shape = BottomSheetDefaults.ExpandedShape,
-        dragHandle = { BottomSheetDefaults.DragHandle() }
+    ExpressiveSheet(
+        onDismiss = onDismiss
     ) {
+        val dismissAfter: (() -> Unit) -> Unit = { action ->
+            action()
+            onDismiss()
+        }
         Column(
             modifier = Modifier
                 .fillMaxWidth()

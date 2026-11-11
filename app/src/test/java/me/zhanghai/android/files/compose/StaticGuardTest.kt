@@ -314,6 +314,39 @@ class StaticGuardTest {
     }
 
     @Test
+    fun sheets_shareOneScaffold() {
+        // Sheet dedup slice: every modal bottom sheet must go through the
+        // shared ExpressiveSheet scaffold instead of repeating the container,
+        // shape, handle and skip-partially-expanded setup inline.
+        val base = composeDir().parentFile
+        val sheetFiles = listOf(
+            "compose/features/operations/ShareSheet.kt",
+            "compose/features/operations/ConflictSheet.kt",
+            "compose/features/operations/OperationSheet.kt",
+            "compose/features/operations/CreateEntrySheet.kt",
+            "compose/features/operations/ArchiveSheet.kt",
+            "compose/features/filelist/SelectionOptionsSheet.kt",
+            "compose/features/filelist/ListOptionsSheet.kt",
+            "compose/features/filelist/SortSheet.kt",
+            "compose/features/onboarding/PermissionRationaleSheet.kt",
+            "compose/ExpressiveFilesApp.kt"
+        )
+        for (relativePath in sheetFiles) {
+            val file = base.resolve(relativePath)
+            assertTrue("Missing sheet: ${file.path}", file.isFile)
+            val text = file.readText()
+            assertTrue(
+                "$relativePath must use ExpressiveSheet.",
+                text.contains("ExpressiveSheet(")
+            )
+            assertTrue(
+                "$relativePath regressed to an inline ModalBottomSheet.",
+                !text.contains("ModalBottomSheet(")
+            )
+        }
+    }
+
+    @Test
     fun listItems_useOnClickOverload() {
         // M3 1.5 deprecation hygiene: ListItem rows must use the onClick
         // overload (semantics + ripple for free) instead of wrapping ListItem

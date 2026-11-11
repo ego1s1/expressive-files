@@ -5,6 +5,7 @@
 
 package me.zhanghai.android.files.compose.features.filelist
 
+import me.zhanghai.android.files.compose.components.ExpressiveSheet
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.compose.theme.ExpressiveFilesPreview
 import androidx.compose.foundation.layout.Column
@@ -21,9 +22,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
@@ -43,11 +42,8 @@ fun SelectionOptionsSheet(
     onSelectAll: () -> Unit,
     onDeselectAll: () -> Unit
 ) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
+    ExpressiveSheet(
+        onDismiss = onDismiss
     ) {
         Column(
             modifier = Modifier
