@@ -221,4 +221,38 @@ class StaticGuardTest {
             !geocoderText.contains("Dispatchers.IO")
         )
     }
+
+    @Test
+    fun legacyThumbnailLoads_specifyExplicitSize() {
+        // Coil perf P0 slice: thumbnail loads without an explicit size fall back
+        // to ViewSizeResolver/ORIGINAL during bind and skip the fetcher's OS
+        // thumbnail fast path, decoding full-res sources for a 40dp view.
+        // Grid tiles intentionally keep the measured size for quality.
+        val base = composeDir().parentFile
+        val files = listOf(
+            "filelist/FileListAdapter.kt",
+            "filejob/FileJobConflictDialogFragment.kt"
+        )
+        val loadPattern = Regex("""load\(path to attributes\)""")
+        for (relativePath in files) {
+            val file = base.resolve(relativePath)
+            assertTrue("Missing file: ${file.path}", file.isFile)
+            val text = file.readText()
+            val matches = loadPattern.findAll(text).toList()
+            assertTrue(
+                "$relativePath: expected thumbnail loads.",
+                matches.isNotEmpty()
+            )
+            val missing = matches.filter { match ->
+                val end = (match.range.first + 400).coerceAtMost(text.length)
+                !text.substring(match.range.first, end).contains("size(")
+            }
+            assertTrue(
+                "$relativePath: ${missing.size} thumbnail load(s) without " +
+                    "explicit size(). Fixed thumbs must pass size() so " +
+                    "PathAttributesFetcher can use the OS thumbnail fast path.",
+                missing.isEmpty()
+            )
+        }
+    }
 }

@@ -160,6 +160,12 @@ class FileJobConflictDialogFragment : AppCompatDialogFragment() {
             setImageResource(file.mimeType.iconRes)
         }
         val attributes = file.attributes
+        // Fixed 40dp thumb decodes at exactly its display size so
+        // PathAttributesFetcher can use the OS thumbnail fast path instead of a
+        // full-res decode. The icon underneath stays as the placeholder and is
+        // hidden only once the thumbnail loads successfully.
+        val thumbPx = thumbnailImage.resources
+            .getDimensionPixelSize(R.dimen.large_icon_size)
         thumbnailImage.apply {
             dispose()
             setImageDrawable(null)
@@ -167,6 +173,7 @@ class FileJobConflictDialogFragment : AppCompatDialogFragment() {
             isVisible = supportsThumbnail
             if (supportsThumbnail) {
                 load(path to attributes) {
+                    size(thumbPx, thumbPx)
                     listener { _, _ -> iconImage.isVisible = false }
                 }
             }

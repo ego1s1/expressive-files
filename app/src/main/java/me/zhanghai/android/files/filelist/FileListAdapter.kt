@@ -264,12 +264,19 @@ class FileListAdapter(
         val shouldLoadThumbnailIcon = supportsThumbnail && holder.thumbnailIconImage != null &&
             file.mimeType.isApk
         val attributes = file.attributes
+        // Fixed 40dp thumbs decode at exactly their display size so
+        // PathAttributesFetcher can use the OS thumbnail fast path instead of a
+        // full-res decode; grid tiles keep the measured size for quality.
+        val thumbPx = holder.itemView.resources
+            .getDimensionPixelSize(R.dimen.large_icon_size)
         holder.thumbnailIconImage?.apply {
             dispose()
             isVisible = !isDirectory
             setImageResource(iconRes)
             if (shouldLoadThumbnailIcon) {
-                load(path to attributes)
+                load(path to attributes) {
+                    size(thumbPx, thumbPx)
+                }
             }
         }
         holder.thumbnailImage.apply {
@@ -279,6 +286,9 @@ class FileListAdapter(
             isVisible = shouldLoadThumbnail
             if (shouldLoadThumbnail) {
                 load(path to attributes) {
+                    if (viewType != FileViewType.GRID) {
+                        size(thumbPx, thumbPx)
+                    }
                     listener { _, _ ->
                         val iconImage = holder.thumbnailIconImage ?: holder.iconImage
                         iconImage.isVisible = false
