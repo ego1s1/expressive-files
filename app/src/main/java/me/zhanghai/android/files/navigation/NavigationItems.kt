@@ -21,6 +21,7 @@ import me.zhanghai.android.files.compat.getDescriptionCompat
 import me.zhanghai.android.files.compat.isPrimaryCompat
 import me.zhanghai.android.files.compat.pathCompat
 import me.zhanghai.android.files.compose.MainActivity
+import me.zhanghai.android.files.compose.ROUTE_SETTINGS_STANDARD_DIRS
 import me.zhanghai.android.files.file.JavaFile
 import me.zhanghai.android.files.file.asFileSize
 import me.zhanghai.android.files.ftpserver.FtpServerActivity
@@ -226,7 +227,7 @@ private class StandardDirectoryItem(
     override fun onLongClick(listener: Listener): Boolean {
         listener.launchIntent(
             MainActivity::class.createIntent()
-                .putExtra(MainActivity.EXTRA_ROUTE, "settings/standard-dirs")
+                .putExtra(MainActivity.EXTRA_ROUTE, ROUTE_SETTINGS_STANDARD_DIRS)
         )
         return true
     }
