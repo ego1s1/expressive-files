@@ -167,6 +167,7 @@ class StaticGuardTest {
             "storage/EditSftpServerViewModel.kt",
             "storage/EditWebDavServerViewModel.kt",
             "filejob/FileJobErrorViewModel.kt",
+            "fileproperties/basic/FilePropertiesBasicTabFragment.kt",
             "viewer/image/ImageViewerAdapter.kt"
         )
         for (relativePath in ioOnly) {

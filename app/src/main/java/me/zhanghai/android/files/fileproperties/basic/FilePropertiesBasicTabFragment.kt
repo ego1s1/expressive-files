@@ -32,12 +32,15 @@ import me.zhanghai.android.files.provider.archive.ArchiveFileAttributes
 import me.zhanghai.android.files.provider.archive.archiveFile
 import me.zhanghai.android.files.provider.archive.isArchivePath
 import me.zhanghai.android.files.util.Stateful
+import me.zhanghai.android.files.util.CoroutineDispatchers
 import me.zhanghai.android.files.util.getQuantityString
 import me.zhanghai.android.files.util.viewModels
 import java.io.IOException
 
 class FilePropertiesBasicTabFragment : FilePropertiesTabFragment() {
     private val viewModel by viewModels<FilePropertiesFileViewModel>({ requireParentFragment() })
+
+    var dispatchers = CoroutineDispatchers()
 
     private var contentJob: Job? = null
 
@@ -110,7 +113,10 @@ class FilePropertiesBasicTabFragment : FilePropertiesTabFragment() {
         intervalMillis: Long,
         listener: (Pair<Int, Long>) -> Unit
     ) {
-        withContext(Dispatchers.IO) {
+        // The inner runBlocking(Dispatchers.Main.immediate) below is intentional:
+        // progress must be delivered on Main while keeping this job alive for the
+        // cancellation check, so it is not part of the injected dispatchers.
+        withContext(dispatchers.io) {
             var count = 0
             var size = 0L
             fun notifyListener() {
