@@ -9,10 +9,12 @@ import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import me.zhanghai.android.files.compose.model.DrawerEntryUi
 import me.zhanghai.android.files.compose.model.DrawerSectionUi
 import me.zhanghai.android.files.compose.model.NavigationUiState
 import me.zhanghai.android.files.compose.theme.ExpressiveFilesTheme
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -69,5 +71,19 @@ class LocationsScreenTest {
         }
 
         composeRule.onNodeWithText("Internal storage").assertIsNotSelected()
+    }
+
+    @Test
+    fun clickingEntry_invokesCallbackWithEntry() {
+        var clicked: DrawerEntryUi? = null
+        composeRule.setContent {
+            ExpressiveFilesTheme(dynamicColor = false) {
+                LocationsScreen(state = state(), onEntryClick = { clicked = it })
+            }
+        }
+
+        composeRule.onNodeWithText("SD card").performClick()
+
+        assertEquals("/storage/sdcard", clicked?.id)
     }
 }
