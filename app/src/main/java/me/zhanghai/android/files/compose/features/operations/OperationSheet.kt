@@ -27,8 +27,9 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
@@ -38,7 +39,6 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.res.stringResource
@@ -49,9 +49,9 @@ import kotlin.math.roundToInt
 /**
  * Modal sheet that reports a running file operation.
  *
- * A determinate progress bar is shown when [OperationUi.progress] is available; otherwise the bar
- * is indeterminate. While running the only action is cancel, and once complete the sheet offers a
- * dismissal action.
+ * A determinate expressive loading indicator is shown when [OperationUi.progress] is
+ * available; otherwise the indicator is indeterminate. While running the only action is
+ * cancel, and once complete the sheet offers a dismissal action.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -78,6 +78,7 @@ fun OperationSheet(
 }
 
 @Composable
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 internal fun OperationSheetContent(
     operation: OperationUi,
     onCancel: () -> Unit,
@@ -149,19 +150,15 @@ internal fun OperationSheetContent(
                 Spacer(Modifier.height(8.dp))
             }
             if (determinateProgress != null) {
-                LinearProgressIndicator(
+                LoadingIndicator(
                     progress = { determinateProgress },
                     modifier = Modifier.fillMaxWidth(),
-                    color = colorScheme.primary,
-                    trackColor = colorScheme.surfaceContainer,
-                    strokeCap = StrokeCap.Round
+                    color = colorScheme.primary
                 )
             } else {
-                LinearProgressIndicator(
+                LoadingIndicator(
                     modifier = Modifier.fillMaxWidth(),
-                    color = colorScheme.primary,
-                    trackColor = colorScheme.surfaceContainer,
-                    strokeCap = StrokeCap.Round
+                    color = colorScheme.primary
                 )
             }
         }

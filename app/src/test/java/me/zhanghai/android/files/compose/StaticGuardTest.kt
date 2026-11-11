@@ -296,6 +296,24 @@ class StaticGuardTest {
     }
 
     @Test
+    fun operationSheet_usesExpressiveLoadingIndicator() {
+        // P1 expressive-component adoption: the operation sheet must use the
+        // first-party determinate/indeterminate LoadingIndicator instead of
+        // LinearProgressIndicator.
+        val file = composeDir().resolve("features/operations/OperationSheet.kt")
+        assertTrue("Missing OperationSheet: ${file.path}", file.isFile)
+        val text = file.readText()
+        assertTrue(
+            "OperationSheet must use LoadingIndicator.",
+            text.contains("LoadingIndicator(")
+        )
+        assertTrue(
+            "OperationSheet regressed to LinearProgressIndicator.",
+            !text.contains("LinearProgressIndicator")
+        )
+    }
+
+    @Test
     fun listItems_useOnClickOverload() {
         // M3 1.5 deprecation hygiene: ListItem rows must use the onClick
         // overload (semantics + ripple for free) instead of wrapping ListItem
