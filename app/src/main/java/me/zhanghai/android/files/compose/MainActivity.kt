@@ -51,7 +51,7 @@ class MainActivity : AppActivity() {
     companion object {
         const val EXTRA_ROUTE = "extra_route"
 
-        fun createSettingsIntent(context: Context, route: String = "settings"): Intent =
+        fun createSettingsIntent(context: Context, route: String = ROUTE_SETTINGS): Intent =
             Intent(context, MainActivity::class.java)
                 .putExtra(EXTRA_ROUTE, route)
     }

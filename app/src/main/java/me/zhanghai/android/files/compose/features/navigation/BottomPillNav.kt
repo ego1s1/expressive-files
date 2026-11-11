@@ -57,6 +57,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import me.zhanghai.android.files.R
+import me.zhanghai.android.files.compose.ROUTE_FILES
+import me.zhanghai.android.files.compose.ROUTE_LOCATIONS
+import me.zhanghai.android.files.compose.ROUTE_SETTINGS
 import me.zhanghai.android.files.compose.icons.ExpressiveIcons
 import me.zhanghai.android.files.compose.theme.ExpressiveFilesPreview
 import me.zhanghai.android.files.compose.theme.ExpressiveMotion
@@ -258,17 +261,17 @@ private fun NavIcon(
 
 private val BottomNavDestinations = listOf(
     BottomNavDestination(
-        route = "files",
+        route = ROUTE_FILES,
         labelRes = R.string.file_list_title,
         icon = ExpressiveIcons.Folder
     ),
     BottomNavDestination(
-        route = "locations",
+        route = ROUTE_LOCATIONS,
         labelRes = R.string.compose_locations,
         iconRes = R.drawable.device_icon_white_24dp
     ),
     BottomNavDestination(
-        route = "settings",
+        route = ROUTE_SETTINGS,
         labelRes = R.string.settings_title,
         iconRes = R.drawable.settings_icon_white_24dp
     )
@@ -286,7 +289,7 @@ private class BottomNavDestination(
 private fun BottomPillNavPreview() {
     ExpressiveFilesPreview {
         BottomPillNav(
-            currentRoute = "files",
+            currentRoute = ROUTE_FILES,
             onNavigate = {}
         )
     }
@@ -297,7 +300,7 @@ private fun BottomPillNavPreview() {
 private fun PillNavRailPreview() {
     ExpressiveFilesPreview {
         PillNavRail(
-            currentRoute = "files",
+            currentRoute = ROUTE_FILES,
             onNavigate = {}
         )
     }
