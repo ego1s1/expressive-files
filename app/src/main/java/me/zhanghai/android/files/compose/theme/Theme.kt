@@ -78,11 +78,15 @@ private fun ColorScheme.withBlackSurfaces(): ColorScheme = copy(
     surface = Color.Black,
     surfaceDim = Color.Black,
     surfaceContainerLowest = Color.Black,
-    surfaceContainerLow = Color(0xFF0A0A0A),
-    surfaceContainer = Color(0xFF121212),
-    surfaceContainerHigh = Color(0xFF1A1A1A),
-    surfaceContainerHighest = Color(0xFF222222),
-    surfaceBright = Color(0xFF2A2A2A)
+    // Raised true-black ramp: pure-black base is the point, but the old
+    // 0A/12/1A/22 steps collapsed to ~1.0-1.1:1 (container-on-high was
+    // ~1.08:1, invisible for progress tracks and sheet headers). These
+    // steps keep the black feel while restoring visible separation.
+    surfaceContainerLow = Color(0xFF0F0F0F),
+    surfaceContainer = Color(0xFF1A1A1A),
+    surfaceContainerHigh = Color(0xFF252525),
+    surfaceContainerHighest = Color(0xFF303030),
+    surfaceBright = Color(0xFF3A3A3A)
 )
 
 /** Light, non-dynamic theme wrapper for `@Preview` composables. */
