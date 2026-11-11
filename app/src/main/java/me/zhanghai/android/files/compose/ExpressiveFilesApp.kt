@@ -770,9 +770,13 @@ fun ExpressiveFilesApp(
                 onInfo = { propertiesFile = imageViewer }
             )
         } else if (properties != null) {
+            val propertiesState = remember(properties) {
+                buildPropertiesUiState(context, properties)
+            }
+            var propertiesTab by remember(properties) { mutableIntStateOf(0) }
             PropertiesScreen(
-                state = remember(properties) { buildPropertiesUiState(context, properties) },
-                onTabSelected = {},
+                state = propertiesState.copy(selectedTab = propertiesTab),
+                onTabSelected = { propertiesTab = it },
                 onCopy = { value ->
                     copyTextToClipboard(context, "value", value)
                 },
@@ -1438,9 +1442,11 @@ private fun TwoPaneDetails(
                 body = stringResource(R.string.compose_select_item)
             )
         } else {
+            val twoPaneState = remember(file) { buildPropertiesUiState(context, file) }
+            var twoPaneTab by remember(file) { mutableIntStateOf(0) }
             PropertiesScreen(
-                state = remember(file) { buildPropertiesUiState(context, file) },
-                onTabSelected = {},
+                state = twoPaneState.copy(selectedTab = twoPaneTab),
+                onTabSelected = { twoPaneTab = it },
                 onCopy = { value ->
                     copyTextToClipboard(context, "value", value)
                 },
