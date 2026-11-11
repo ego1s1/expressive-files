@@ -150,6 +150,15 @@ publishing.
 
 - Material3 `1.5.0-rc01` is a release candidate. Pin it, review the diff on each
   upgrade, and keep the Compose BOM at 2026.11.00 until the next coordinated bump.
+- Coordinated Compose bump procedure (all three move together or not at all):
+  1. `androidx.compose:compose-bom-alpha`, `material3`, and the
+     `activity-compose` / `lifecycle-*-compose` alphas in `app/build.gradle`.
+  2. Keep the `material3` explicit pin (deliberately newer than any BOM); never
+     add a stable `compose-bom` platform line alongside the alpha BOM.
+  3. Verify with `./gradlew :app:testDebugUnitTest :app:lintDebug
+     :app:assembleRelease` plus the API 24 and API 35 smoke runs from
+     `docs/TESTING.md`. `StaticGuardTest.bomTriple_staysCoordinated` locks the
+     pinned set against accidental drift.
 - All shipping Compose strings are externalized in
   `app/src/main/res/values/strings_compose.xml`. All 33 locales carry the full
   key set (draft translations; native review still recommended).

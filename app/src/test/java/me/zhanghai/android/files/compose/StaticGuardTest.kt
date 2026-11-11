@@ -223,6 +223,43 @@ class StaticGuardTest {
     }
 
     @Test
+    fun bomTriple_staysCoordinated() {
+        // BOM coordination P0 slice: the mixed pair only works as a triple
+        // (alpha BOM + explicit M3 RC + activity/lifecycle alphas). A drive-by
+        // "upgrade" to the stable BOM would silently drop the expressive APIs
+        // the theme depends on (MotionScheme.expressive(), ButtonGroup,
+        // LoadingIndicator, SplitButton, MaterialShapes).
+        val root = generateSequence(composeDir()) { it.parentFile }
+            .firstOrNull { it.resolve("settings.gradle").isFile }
+            ?: throw IllegalStateException("Cannot locate repo root from ${composeDir()}")
+        val buildFile = root.resolve("app/build.gradle")
+        assertTrue("Missing build file: ${buildFile.path}", buildFile.isFile)
+        val text = buildFile.readText()
+        assertTrue(
+            "Alpha backend BOM pin missing; see docs/RELEASE.md bump procedure.",
+            text.contains("androidx.compose:compose-bom-alpha:2026.11.00")
+        )
+        assertTrue(
+            "Explicit Material3 RC pin missing; it must stay newer than any BOM.",
+            text.contains("androidx.compose.material3:material3:1.5.0-rc01")
+        )
+        assertTrue(
+            "Coordinated activity-compose alpha missing.",
+            text.contains("activity-compose:1.14.0-alpha03")
+        )
+        assertTrue(
+            "Coordinated lifecycle alpha missing.",
+            text.contains("2.12.0-alpha05")
+        )
+        val stableBom = Regex("""platform\('androidx\.compose:compose-bom:""")
+        assertTrue(
+            "Stable compose-bom platform line must not sit alongside the alpha " +
+                "BOM; follow docs/RELEASE.md and bump as a triple.",
+            !stableBom.containsMatchIn(text)
+        )
+    }
+
+    @Test
     fun legacyThumbnailLoads_specifyExplicitSize() {
         // Coil perf P0 slice: thumbnail loads without an explicit size fall back
         // to ViewSizeResolver/ORIGINAL during bind and skip the fetcher's OS
