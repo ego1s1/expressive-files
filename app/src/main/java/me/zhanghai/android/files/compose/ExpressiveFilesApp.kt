@@ -212,8 +212,11 @@ private val AllRoutes = RouteTransitionOrder.toSet()
 /**
  * Compose-first application shell.
  *
- * The file list, drawer, home, settings and about routes are native Compose. Legacy surfaces
- * (properties, viewers, server setup, FTP) remain reachable and are tracked in docs/MIGRATION.md.
+ * Files, Locations, Search, Settings (plus sub-screens) and About are native
+ * Compose destinations behind the pill/rail. Legacy surfaces (archive/conflict
+ * and batch-progress sheets, checksum/permission/APK/media property tabs,
+ * media/PDF/archive viewers, server setup, FTP) remain reachable and are
+ * tracked in docs/MIGRATION.md.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
