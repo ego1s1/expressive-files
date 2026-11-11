@@ -67,8 +67,8 @@ explicit.
 `FileRowTest` and `ThemeComposeTest` run Compose under Robolectric and cover selected
 semantics, row clicks, true-black surfaces and the standard dark palette. `FileGridTest`
 mirrors the row contract for grid tiles. `SettingsStateBuilderTest` covers the settings
-section invariants and query filtering, and `NavigationModelsTest` covers the drawer,
-breadcrumb and home model invariants. Intents,
+section invariants and query filtering, and `NavigationModelsTest` covers the drawer/route
+ordering, breadcrumb and zero-selection invariants the pill and rail rely on. Intents,
 real file IO and device-only behavior still require instrumentation or manual
 verification.
 
@@ -113,7 +113,7 @@ goldens exist, it becomes the gating golden set.
 | File list — selection active | ☐ | ☐ | ☐ |
 | File list — empty / loading / error | ☐ | ☐ | ☐ |
 | File list — search active | ☐ | ☐ | ☐ |
-| Drawer / navigation + home | ☐ | ☐ | ☐ |
+| Locations / navigation (pill + rail) | ☐ | ☐ | ☐ |
 | Settings | ☐ | ☐ | ☐ |
 | Properties (tabs + long values) | ☐ | ☐ | ☐ |
 | Viewer (text + media chrome) | ☐ | ☐ | ☐ |
@@ -189,7 +189,7 @@ pass/fail and attach a screen recording for navigation changes.
 Use Arabic or Hebrew, then force RTL layout direction for an English build as a second
 pass.
 
-- [ ] Drawer opens from the right; navigation icons mirror where direction matters.
+- [ ] Pill/rail stays on the correct edge; navigation icons mirror where direction matters.
 - [ ] Start/end padding is used throughout; no left/right literals in screen layouts.
 - [ ] Breadcrumbs flow RTL and the current directory remains reachable.
 - [ ] File names and paths with mixed Latin/Arabic text render with correct bidi order.

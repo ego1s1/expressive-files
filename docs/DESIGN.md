@@ -172,7 +172,7 @@ Spacing is a 4dp grid: **4, 8, 12, 16, 24, 32**.
 
 Adaptive rules:
 
-- Compact (< 600dp): one pane, drawer navigation, bottom actions.
+- Compact (< 600dp): one pane, floating pill navigation, bottom actions.
 - Medium (600–839dp): navigation rail, list stays single column.
 - Expanded (≥ 840dp): list + preview/properties two-pane layout; dialogs may become
   side sheets only if the interaction remains modal.
@@ -205,15 +205,18 @@ Adaptive rules:
 - Search results use the same row contract; highlight matches with weight/tonal
   background, not a new color role.
 
-### Navigation and drawer
+### Navigation pill, rail and Locations
 
-- Drawer width 320dp; header uses `surfaceContainerHigh`; entries are 48dp minimum.
-- Current destination uses `secondaryContainer` + `onSecondaryContainer`; the selected
-  indicator spans the full row, not just the icon.
-- Drawer actions (settings, FTP, about) are visually distinct from destinations when
-  they leave the navigation graph.
-- Home sections use `titleMedium` headers and `bodyMedium` supporting text; sections
-  are lists, not card carousels.
+- Phone: floating pill, ≥48dp targets, icon-only except the selected destination
+  which expands to show its label on ≥390dp windows; tooltips and selected
+  semantics cover narrower windows.
+- Medium/expanded (≥600dp): vertical `PillNavRail`; same destinations, same order.
+- Current destination uses `secondaryContainer` + `onSecondaryContainer` in a
+  circular tonal container; unselected destinations stay icon-only.
+- The pill/rail hides during selection, search, viewers and properties; selection
+  keeps its own contextual top bar.
+- Locations hub sections use `titleSmall` headers and `bodyMedium` supporting
+  text; rows are lists (`surfaceContainer`, 64dp minimum), not card carousels.
 
 ### Settings
 
