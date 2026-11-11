@@ -202,4 +202,4 @@ machine-drafted translations.
 | Locale | English, German, Arabic (RTL), Hebrew (RTL) |
 | Motion | Animations on, animations off |
 | Input | Touch, keyboard, TalkBack |
-| API | 23, 29, 33, 35, 36 |
+| API | 24, 29, 33, 35, 36 |
