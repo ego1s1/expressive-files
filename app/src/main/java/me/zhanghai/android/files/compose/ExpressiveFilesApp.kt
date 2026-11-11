@@ -180,15 +180,6 @@ import me.zhanghai.android.files.util.createSendStreamIntent
 import me.zhanghai.android.files.util.valueCompat
 import me.zhanghai.android.files.util.withChooser
 
-private const val ROUTE_FILES = "files"
-private const val ROUTE_SETTINGS = "settings"
-private const val ROUTE_SETTINGS_STORAGES = "settings/storages"
-private const val ROUTE_SETTINGS_BOOKMARKS = "settings/bookmarks"
-private const val ROUTE_SETTINGS_STANDARD_DIRS = "settings/standard-dirs"
-private const val ROUTE_ABOUT = "about"
-private const val ROUTE_LOCATIONS = "locations"
-private const val ROUTE_SEARCH = "search"
-
 /** Sibling order used to direct route transitions between peer destinations. */
 private val RouteTransitionOrder = listOf(
     ROUTE_FILES,
@@ -215,12 +206,6 @@ internal fun isForwardRouteTransition(from: String, to: String): Boolean = when 
     from == ROUTE_ABOUT || from in SettingsSubRoutes -> false
     else -> RouteTransitionOrder.indexOf(to) >= RouteTransitionOrder.indexOf(from)
 }
-
-private val SettingsSubRoutes = setOf(
-    ROUTE_SETTINGS_STORAGES,
-    ROUTE_SETTINGS_BOOKMARKS,
-    ROUTE_SETTINGS_STANDARD_DIRS
-)
 
 private val AllRoutes = RouteTransitionOrder.toSet()
 
