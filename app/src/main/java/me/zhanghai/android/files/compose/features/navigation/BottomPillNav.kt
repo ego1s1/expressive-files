@@ -225,12 +225,16 @@ private fun NavIcon(
                 AnimatedVisibility(
                     visible = selected && showLabel,
                     enter = if (motionEnabled) {
-                        fadeIn() + expandHorizontally()
+                        fadeIn(ExpressiveMotion.effects()) + expandHorizontally(
+                            ExpressiveMotion.spatial()
+                        )
                     } else {
                         EnterTransition.None
                     },
                     exit = if (motionEnabled) {
-                        fadeOut() + shrinkHorizontally()
+                        fadeOut(ExpressiveMotion.effects()) + shrinkHorizontally(
+                            ExpressiveMotion.spatial()
+                        )
                     } else {
                         ExitTransition.None
                     }

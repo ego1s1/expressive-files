@@ -1109,11 +1109,11 @@ fun ExpressiveFilesApp(
                             // removed from layout.
                             AnimatedVisibility(
                                 visible = showFab,
-                                enter = fadeIn() + expandHorizontally(
+                                enter = fadeIn(ExpressiveMotion.effects()) + expandHorizontally(
                                     animationSpec = ExpressiveMotion.spatial(),
                                     expandFrom = Alignment.Start
                                 ),
-                                exit = fadeOut() + shrinkHorizontally(
+                                exit = fadeOut(ExpressiveMotion.effects()) + shrinkHorizontally(
                                     animationSpec = ExpressiveMotion.spatial(),
                                     shrinkTowards = Alignment.Start
                                 )

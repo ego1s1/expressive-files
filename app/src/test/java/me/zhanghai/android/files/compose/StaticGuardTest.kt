@@ -322,6 +322,21 @@ class StaticGuardTest {
     }
 
     @Test
+    fun noBareFadeTransitions() {
+        // Motion token conformance: fades must use ExpressiveMotion.effects()
+        // (critically damped, motion-gated) instead of the framework default
+        // tween. Spatial expand/shrink already uses ExpressiveMotion.spatial().
+        val bareFade = Regex("""fade(In|Out)\(\)""")
+        val offenders = ktFiles()
+            .filter { bareFade.containsMatchIn(it.readText()) }
+            .map { relative(it) }
+        assertTrue(
+            "Bare fadeIn()/fadeOut() found (pass ExpressiveMotion.effects()): $offenders",
+            offenders.isEmpty()
+        )
+    }
+
+    @Test
     fun composeIo_useInjectedDispatchers() {
         // Non-VM dispatcher P0 slice: the Compose shell inlined
         // withContext(Dispatchers.IO) reads; the IO now lives in
