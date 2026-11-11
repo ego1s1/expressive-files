@@ -41,7 +41,6 @@
     <string name="compose_dynamic_color">Δυναμικό χρώμα</string>
     <string name="compose_encoding_used_for_archive_entry_names">Κωδικοποίηση που χρησιμοποιείται για ονόματα καταχωρήσεων αρχείου</string>
     <string name="compose_enter_a_name">Εισαγάγετε ένα όνομα</string>
-    <string name="compose_exit_selection">Έξοδος από την επιλογή</string>
     <string name="compose_exit_selection_mode">Έξοδος από τη λειτουργία επιλογής</string>
     <string name="compose_expressive_files_needs_file_access_to_browse_copy_an">Το Expressive Files χρειάζεται πρόσβαση σε αρχείο για περιήγηση, αντιγραφή και οργάνωση αρχείων σε αυτήν τη συσκευή.</string>
     <string name="compose_file_already_exists">Το αρχείο υπάρχει ήδη</string>

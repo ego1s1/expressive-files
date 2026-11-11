@@ -3095,7 +3095,7 @@
         errorLine2="    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_compose.xml"
-            line="130"
+            line="129"
             column="5"/>
     </issue>
 
@@ -4811,7 +4811,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-bg/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -4822,7 +4822,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-ca/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -4833,7 +4833,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-cs/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -4844,7 +4844,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-da/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -4855,7 +4855,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-el/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -4866,7 +4866,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-es/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -4877,7 +4877,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-eu/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -4888,7 +4888,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-fa/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -4899,7 +4899,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-fi/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -4910,7 +4910,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-fr/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -4921,7 +4921,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-gl/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -4932,7 +4932,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-hu/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -4943,7 +4943,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-in/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -4954,7 +4954,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-is/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -4965,7 +4965,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-it/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -4976,7 +4976,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-iw/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -4987,7 +4987,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-ja/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -4998,7 +4998,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-ko/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -5009,7 +5009,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-lt/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -5020,7 +5020,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-nb/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -5031,7 +5031,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-nl/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -5042,7 +5042,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-pl/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -5053,7 +5053,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-pt-rBR/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -5064,7 +5064,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-pt-rPT/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -5075,7 +5075,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-ro/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -5086,7 +5086,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-ru/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -5097,7 +5097,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-tr/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -5108,7 +5108,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-uk/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -5119,7 +5119,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-vi/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -5130,7 +5130,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-zh-rCN/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -5141,7 +5141,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-zh-rTW/strings_compose.xml"
-            line="126"
+            line="125"
             column="5"/>
     </issue>
 
@@ -5152,7 +5152,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-bg/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5163,7 +5163,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-ca/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5174,7 +5174,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-cs/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5185,7 +5185,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-da/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5196,7 +5196,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-el/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5207,7 +5207,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-es/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5218,7 +5218,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-eu/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5229,7 +5229,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-fa/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5240,7 +5240,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-fi/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5251,7 +5251,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-fr/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5262,7 +5262,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-gl/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5273,7 +5273,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-hu/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5284,7 +5284,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-in/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5295,7 +5295,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-is/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5306,7 +5306,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-it/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5317,7 +5317,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-iw/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5328,7 +5328,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-ja/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5339,7 +5339,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-ko/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5350,7 +5350,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-lt/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5361,7 +5361,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-nb/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5372,7 +5372,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-nl/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5383,7 +5383,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-pl/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5394,7 +5394,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-pt-rBR/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5405,7 +5405,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-pt-rPT/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5416,7 +5416,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-ro/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5427,7 +5427,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-ru/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5438,7 +5438,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-tr/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5449,7 +5449,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-uk/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5460,7 +5460,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-vi/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5471,7 +5471,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-zh-rCN/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5482,7 +5482,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-zh-rTW/strings_compose.xml"
-            line="134"
+            line="133"
             column="5"/>
     </issue>
 
@@ -5493,7 +5493,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-bg/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5504,7 +5504,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-ca/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5515,7 +5515,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-cs/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5526,7 +5526,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-da/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5537,7 +5537,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-el/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5548,7 +5548,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-es/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5559,7 +5559,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-eu/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5570,7 +5570,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-fa/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5581,7 +5581,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-fi/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5592,7 +5592,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-fr/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5603,7 +5603,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-gl/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5614,7 +5614,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-hu/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5625,7 +5625,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-in/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5636,7 +5636,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-is/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5647,7 +5647,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-it/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5658,7 +5658,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-iw/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5669,7 +5669,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-ja/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5680,7 +5680,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-ko/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5691,7 +5691,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-lt/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5702,7 +5702,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-nb/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5713,7 +5713,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-nl/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5724,7 +5724,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-pl/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5735,7 +5735,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-pt-rBR/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5746,7 +5746,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-pt-rPT/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5757,7 +5757,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-ro/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5768,7 +5768,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-ru/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5779,7 +5779,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-tr/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5790,7 +5790,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-uk/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5801,7 +5801,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-vi/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5812,7 +5812,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-zh-rCN/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -5823,7 +5823,7 @@
         errorLine2="    ^">
         <location
             file="src/main/res/values-zh-rTW/strings_compose.xml"
-            line="142"
+            line="141"
             column="5"/>
     </issue>
 
@@ -9541,17 +9541,6 @@
 
     <issue
         id="UnusedResources"
-        message="The resource `R.drawable.ic_expressive_history` appears to be unused"
-        errorLine1="&lt;vector xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot;"
-        errorLine2="^">
-        <location
-            file="src/main/res/drawable/ic_expressive_history.xml"
-            line="2"
-            column="1"/>
-    </issue>
-
-    <issue
-        id="UnusedResources"
         message="The resource `R.integer.visibility_invisible` appears to be unused"
         errorLine1="    &lt;integer name=&quot;visibility_invisible&quot;>1&lt;/integer>"
         errorLine2="             ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
@@ -9854,7 +9843,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_compose.xml"
-            line="54"
+            line="53"
             column="13"/>
     </issue>
 
@@ -9865,7 +9854,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_compose.xml"
-            line="78"
+            line="77"
             column="13"/>
     </issue>
 
@@ -9876,7 +9865,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_compose.xml"
-            line="86"
+            line="85"
             column="13"/>
     </issue>
 
@@ -9887,7 +9876,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_compose.xml"
-            line="89"
+            line="88"
             column="13"/>
     </issue>
 
@@ -9898,7 +9887,7 @@
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_compose.xml"
-            line="126"
+            line="125"
             column="13"/>
     </issue>
 
@@ -9975,7 +9964,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-bg/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -9986,7 +9975,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ca/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -9997,7 +9986,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-cs/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10008,7 +9997,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-da/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10019,7 +10008,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-el/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10030,7 +10019,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-es/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10041,7 +10030,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-eu/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10052,7 +10041,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-fa/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10063,7 +10052,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-fi/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10074,7 +10063,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-fr/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10085,7 +10074,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-gl/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10096,7 +10085,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-hu/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10107,7 +10096,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-in/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10118,7 +10107,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-is/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10129,7 +10118,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-it/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10140,7 +10129,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-iw/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10151,7 +10140,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ja/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10162,7 +10151,7 @@
         errorLine2="                                         ~~~~~~~~~~~">
         <location
             file="src/main/res/values-ko/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10173,7 +10162,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-lt/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10184,7 +10173,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-nb/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10195,7 +10184,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-nl/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10206,7 +10195,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-pl/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10217,7 +10206,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-pt-rBR/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10228,7 +10217,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-pt-rPT/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10239,7 +10228,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ro/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10250,7 +10239,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ru/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10261,7 +10250,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-tr/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10272,7 +10261,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-uk/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10283,7 +10272,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-vi/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10294,7 +10283,7 @@
         errorLine2="                                         ~~~~~~~">
         <location
             file="src/main/res/values-zh-rCN/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10305,7 +10294,7 @@
         errorLine2="                                         ~~~~~~~">
         <location
             file="src/main/res/values-zh-rTW/strings_compose.xml"
-            line="59"
+            line="58"
             column="42"/>
     </issue>
 
@@ -10316,7 +10305,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-bg/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10327,7 +10316,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ca/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10338,7 +10327,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-cs/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10349,7 +10338,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-da/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10360,7 +10349,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-el/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10371,7 +10360,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-es/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10382,7 +10371,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-eu/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10393,7 +10382,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-fa/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10404,7 +10393,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-fi/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10415,7 +10404,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-fr/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10426,7 +10415,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-gl/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10437,7 +10426,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-hu/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10448,7 +10437,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-in/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10459,7 +10448,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-is/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10470,7 +10459,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-it/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10481,7 +10470,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-iw/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10492,7 +10481,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ja/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10503,7 +10492,7 @@
         errorLine2="                                              ~~~~~~~~~~">
         <location
             file="src/main/res/values-ko/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10514,7 +10503,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-lt/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10525,7 +10514,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-nb/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10536,7 +10525,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-nl/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10547,7 +10536,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-pl/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10558,7 +10547,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-pt-rBR/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10569,7 +10558,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-pt-rPT/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10580,7 +10569,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ro/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10591,7 +10580,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ru/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10602,7 +10591,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-tr/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10613,7 +10602,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-uk/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10624,7 +10613,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-vi/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10635,7 +10624,7 @@
         errorLine2="                                              ~~~~~~~~~">
         <location
             file="src/main/res/values-zh-rCN/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10646,7 +10635,7 @@
         errorLine2="                                              ~~~~~~~~~">
         <location
             file="src/main/res/values-zh-rTW/strings_compose.xml"
-            line="60"
+            line="59"
             column="47"/>
     </issue>
 
@@ -10657,7 +10646,7 @@
         errorLine2="                                   ~~~~~~~~~~~~">
         <location
             file="src/main/res/values-bg/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10668,7 +10657,7 @@
         errorLine2="                                   ~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ca/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10679,7 +10668,7 @@
         errorLine2="                                   ~~~~~~~~~~~">
         <location
             file="src/main/res/values-cs/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10690,7 +10679,7 @@
         errorLine2="                                   ~~~~~~~~~~~">
         <location
             file="src/main/res/values-da/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10701,7 +10690,7 @@
         errorLine2="                                   ~~~~~~~~~~">
         <location
             file="src/main/res/values-el/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10712,7 +10701,7 @@
         errorLine2="                                   ~~~~~~~~~~~">
         <location
             file="src/main/res/values-es/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10723,7 +10712,7 @@
         errorLine2="                                   ~~~~~~~~~~~~">
         <location
             file="src/main/res/values-eu/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10734,7 +10723,7 @@
         errorLine2="                                   ~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-fa/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10745,7 +10734,7 @@
         errorLine2="                                   ~~~~~~~~~~~">
         <location
             file="src/main/res/values-fi/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10756,7 +10745,7 @@
         errorLine2="                                   ~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-fr/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10767,7 +10756,7 @@
         errorLine2="                                   ~~~~~~~~~~~">
         <location
             file="src/main/res/values-gl/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10778,7 +10767,7 @@
         errorLine2="                                   ~~~~~~~~~~~">
         <location
             file="src/main/res/values-hu/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10789,7 +10778,7 @@
         errorLine2="                                   ~~~~~~~~~">
         <location
             file="src/main/res/values-in/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10800,7 +10789,7 @@
         errorLine2="                                   ~~~~~~~~~">
         <location
             file="src/main/res/values-is/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10811,7 +10800,7 @@
         errorLine2="                                   ~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-it/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10822,7 +10811,7 @@
         errorLine2="                                   ~~~~~~~">
         <location
             file="src/main/res/values-iw/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10833,7 +10822,7 @@
         errorLine2="                                   ~~~~~~~~">
         <location
             file="src/main/res/values-ja/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10844,7 +10833,7 @@
         errorLine2="                                   ~~~~~~~">
         <location
             file="src/main/res/values-ko/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10855,7 +10844,7 @@
         errorLine2="                                   ~~~~~~~~~~~">
         <location
             file="src/main/res/values-lt/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10866,7 +10855,7 @@
         errorLine2="                                   ~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-nb/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10877,7 +10866,7 @@
         errorLine2="                                   ~~~~~~~~">
         <location
             file="src/main/res/values-nl/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10888,7 +10877,7 @@
         errorLine2="                                   ~~~~~~~~~~~~">
         <location
             file="src/main/res/values-pl/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10899,7 +10888,7 @@
         errorLine2="                                   ~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-pt-rBR/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10910,7 +10899,7 @@
         errorLine2="                                   ~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-pt-rPT/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10921,7 +10910,7 @@
         errorLine2="                                   ~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ro/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10932,7 +10921,7 @@
         errorLine2="                                   ~~~~~~~~~~~">
         <location
             file="src/main/res/values-ru/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10943,7 +10932,7 @@
         errorLine2="                                   ~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-tr/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10954,7 +10943,7 @@
         errorLine2="                                   ~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-uk/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10965,7 +10954,7 @@
         errorLine2="                                   ~~~~~~~~~~~">
         <location
             file="src/main/res/values-vi/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10976,7 +10965,7 @@
         errorLine2="                                   ~~~~~~">
         <location
             file="src/main/res/values-zh-rCN/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10987,7 +10976,7 @@
         errorLine2="                                   ~~~~~~">
         <location
             file="src/main/res/values-zh-rTW/strings_compose.xml"
-            line="61"
+            line="60"
             column="36"/>
     </issue>
 
@@ -10998,7 +10987,7 @@
         errorLine2="                                   ~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ar/strings_compose.xml"
-            line="63"
+            line="62"
             column="36"/>
     </issue>
 
@@ -11009,7 +10998,7 @@
         errorLine2="                                   ~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-de/strings_compose.xml"
-            line="63"
+            line="62"
             column="36"/>
     </issue>
 
@@ -11020,7 +11009,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ar/strings_compose.xml"
-            line="65"
+            line="64"
             column="42"/>
     </issue>
 
@@ -11031,7 +11020,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-de/strings_compose.xml"
-            line="65"
+            line="64"
             column="42"/>
     </issue>
 
@@ -11042,7 +11031,7 @@
         errorLine2="                                         ~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_compose.xml"
-            line="65"
+            line="64"
             column="42"/>
     </issue>
 
@@ -11053,7 +11042,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-ar/strings_compose.xml"
-            line="66"
+            line="65"
             column="47"/>
     </issue>
 
@@ -11064,7 +11053,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-de/strings_compose.xml"
-            line="66"
+            line="65"
             column="47"/>
     </issue>
 
@@ -11075,7 +11064,7 @@
         errorLine2="                                              ~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_compose.xml"
-            line="66"
+            line="65"
             column="47"/>
     </issue>
 
@@ -11086,7 +11075,7 @@
         errorLine2="                                   ~~~~~~~~~~">
         <location
             file="src/main/res/values/strings_compose.xml"
-            line="67"
+            line="66"
             column="36"/>
     </issue>
 
@@ -11097,7 +11086,7 @@
         errorLine2="                                            ~~~~~~~~~~~~~">
         <location
             file="src/main/res/values-bg/strings_compose.xml"
-            line="124"
+            line="123"
             column="45"/>
     </issue>
 
@@ -11108,7 +11097,7 @@
         errorLine2="                                            ~~~~~~~~~~~">
         <location
             file="src/main/res/values-da/strings_compose.xml"
-            line="124"
+            line="123"
             column="45"/>
     </issue>
 
@@ -11119,7 +11108,7 @@
         errorLine2="                                            ~~~~~~~">
         <location
             file="src/main/res/values-iw/strings_compose.xml"
-            line="124"
+            line="123"
             column="45"/>
     </issue>
 
@@ -11130,7 +11119,7 @@
         errorLine2="                                            ~~~~~~">
         <location
             file="src/main/res/values-zh-rCN/strings_compose.xml"
-            line="124"
+            line="123"
             column="45"/>
     </issue>
 
@@ -11141,7 +11130,7 @@
         errorLine2="                                            ~~~~~~">
         <location
             file="src/main/res/values-zh-rTW/strings_compose.xml"
-            line="124"
+            line="123"
             column="45"/>
     </issue>
 
@@ -11326,7 +11315,7 @@
         errorLine2="                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/me/zhanghai/android/files/compose/ExpressiveFilesApp.kt"
-            line="451"
+            line="426"
             column="37"/>
     </issue>
 
@@ -11337,7 +11326,7 @@
         errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/me/zhanghai/android/files/compose/ExpressiveFilesApp.kt"
-            line="600"
+            line="610"
             column="25"/>
     </issue>
 
@@ -11348,7 +11337,7 @@
         errorLine2="                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="src/main/java/me/zhanghai/android/files/compose/ExpressiveFilesApp.kt"
-            line="936"
+            line="965"
             column="74"/>
     </issue>
 

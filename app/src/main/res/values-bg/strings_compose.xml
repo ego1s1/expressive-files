@@ -41,7 +41,6 @@
     <string name="compose_dynamic_color">Динамичен цвят</string>
     <string name="compose_encoding_used_for_archive_entry_names">Кодиране, използвано за имена на записи в архива</string>
     <string name="compose_enter_a_name">Въведете име</string>
-    <string name="compose_exit_selection">Изход от избора</string>
     <string name="compose_exit_selection_mode">Изход от режима на избор</string>
     <string name="compose_expressive_files_needs_file_access_to_browse_copy_an">Expressive Files се нуждае от достъп до файлове, за да преглежда, копира и организира файлове на това устройство.</string>
     <string name="compose_file_already_exists">Файлът вече съществува</string>

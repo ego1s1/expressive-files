@@ -41,7 +41,6 @@
     <string name="compose_dynamic_color">Dynamisk farge</string>
     <string name="compose_encoding_used_for_archive_entry_names">Koding brukt for arkivoppføringsnavn</string>
     <string name="compose_enter_a_name">Skriv inn et navn</string>
-    <string name="compose_exit_selection">Avslutt valg</string>
     <string name="compose_exit_selection_mode">Avslutt valgmodus</string>
     <string name="compose_expressive_files_needs_file_access_to_browse_copy_an">Expressive Files trenger filtilgang for å bla gjennom, kopiere og organisere filer på denne enheten.</string>
     <string name="compose_file_already_exists">Filen eksisterer allerede</string>

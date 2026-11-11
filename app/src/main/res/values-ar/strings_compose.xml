@@ -45,7 +45,6 @@
     <string name="compose_dynamic_color">الألوان الديناميكية</string>
     <string name="compose_encoding_used_for_archive_entry_names">الترميز المستخدم لأسماء عناصر الأرشيف</string>
     <string name="compose_enter_a_name">أدخل اسمًا</string>
-    <string name="compose_exit_selection">الخروج من التحديد</string>
     <string name="compose_exit_selection_mode">الخروج من وضع التحديد</string>
     <string name="compose_expressive_files_needs_file_access_to_browse_copy_an">يحتاج Expressive Files إلى الوصول إلى الملفات للتصفح والنسخ والتنظيم على هذا الجهاز.</string>
     <string name="compose_file_already_exists">الملف موجود بالفعل</string>

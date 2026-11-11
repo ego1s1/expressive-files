@@ -41,7 +41,6 @@
     <string name="compose_dynamic_color">Dinamik renk</string>
     <string name="compose_encoding_used_for_archive_entry_names">Arşiv girişi adları için kullanılan kodlama</string>
     <string name="compose_enter_a_name">Bir ad girin</string>
-    <string name="compose_exit_selection">Seçimden çık</string>
     <string name="compose_exit_selection_mode">Seçim modundan çık</string>
     <string name="compose_expressive_files_needs_file_access_to_browse_copy_an">Expressive Files\'ın bu cihazdaki dosyalara göz atmak, kopyalamak ve düzenlemek için dosya erişimine ihtiyacı var.</string>
     <string name="compose_file_already_exists">Dosya zaten mevcut</string>

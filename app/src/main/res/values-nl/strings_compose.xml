@@ -41,7 +41,6 @@
     <string name="compose_dynamic_color">Dynamische kleur</string>
     <string name="compose_encoding_used_for_archive_entry_names">Codering gebruikt voor namen van archiefitems</string>
     <string name="compose_enter_a_name">Voer een naam in</string>
-    <string name="compose_exit_selection">Sluit de selectie af</string>
     <string name="compose_exit_selection_mode">Verlaat de selectiemodus</string>
     <string name="compose_expressive_files_needs_file_access_to_browse_copy_an">Expressive Files heeft bestandstoegang nodig om bestanden op dit apparaat te bladeren, te kopiëren en te ordenen.</string>
     <string name="compose_file_already_exists">Bestand bestaat al</string>

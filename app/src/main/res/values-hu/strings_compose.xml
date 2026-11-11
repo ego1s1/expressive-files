@@ -41,7 +41,6 @@
     <string name="compose_dynamic_color">Dinamikus szín</string>
     <string name="compose_encoding_used_for_archive_entry_names">Az archív bejegyzések neveihez használt kódolás</string>
     <string name="compose_enter_a_name">Adjon meg egy nevet</string>
-    <string name="compose_exit_selection">Kilépés a kijelölésből</string>
     <string name="compose_exit_selection_mode">Lépjen ki a kiválasztási módból</string>
     <string name="compose_expressive_files_needs_file_access_to_browse_copy_an">Az Expressive Files alkalmazásnak fájlhozzáférésre van szüksége a fájlok böngészéséhez, másolásához és rendezéséhez ezen az eszközön.</string>
     <string name="compose_file_already_exists">A fájl már létezik</string>

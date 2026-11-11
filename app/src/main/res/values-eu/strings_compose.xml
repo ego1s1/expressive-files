@@ -41,7 +41,6 @@
     <string name="compose_dynamic_color">Kolore dinamikoa</string>
     <string name="compose_encoding_used_for_archive_entry_names">Artxiboko sarreren izenetarako erabiltzen den kodeketa</string>
     <string name="compose_enter_a_name">Idatzi izen bat</string>
-    <string name="compose_exit_selection">Irten aukeraketa</string>
     <string name="compose_exit_selection_mode">Irten hautaketa modutik</string>
     <string name="compose_expressive_files_needs_file_access_to_browse_copy_an">Expressive Files-ek fitxategietarako sarbidea behar du gailu honetan fitxategiak arakatzeko, kopiatzeko eta antolatzeko.</string>
     <string name="compose_file_already_exists">Fitxategia jada existitzen da</string>

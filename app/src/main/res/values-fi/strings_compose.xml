@@ -41,7 +41,6 @@
     <string name="compose_dynamic_color">Dynaaminen väri</string>
     <string name="compose_encoding_used_for_archive_entry_names">Arkistomerkintöjen nimissä käytetty koodaus</string>
     <string name="compose_enter_a_name">Kirjoita nimi</string>
-    <string name="compose_exit_selection">Poistu valinnasta</string>
     <string name="compose_exit_selection_mode">Poistu valintatilasta</string>
     <string name="compose_expressive_files_needs_file_access_to_browse_copy_an">Expressive Files tarvitsee tiedostojen käyttöoikeuden tämän laitteen tiedostojen selaamiseen, kopioimiseen ja järjestämiseen.</string>
     <string name="compose_file_already_exists">Tiedosto on jo olemassa</string>

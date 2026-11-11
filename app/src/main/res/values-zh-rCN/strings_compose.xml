@@ -41,7 +41,6 @@
     <string name="compose_dynamic_color">动态色彩</string>
     <string name="compose_encoding_used_for_archive_entry_names">用于存档条目名称的编码</string>
     <string name="compose_enter_a_name">输入姓名</string>
-    <string name="compose_exit_selection">退出选择</string>
     <string name="compose_exit_selection_mode">退出选择模式</string>
     <string name="compose_expressive_files_needs_file_access_to_browse_copy_an">Expressive Files 需要文件访问权限才能浏览、复制和组织该设备上的文件。</string>
     <string name="compose_file_already_exists">文件已存在</string>

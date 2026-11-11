@@ -41,7 +41,6 @@
     <string name="compose_dynamic_color">Cor dinâmica</string>
     <string name="compose_encoding_used_for_archive_entry_names">Codificação utilizada para nomes de entradas de ficheiros</string>
     <string name="compose_enter_a_name">Introduza um nome</string>
-    <string name="compose_exit_selection">Sair da seleção</string>
     <string name="compose_exit_selection_mode">Sair do modo de seleção</string>
     <string name="compose_expressive_files_needs_file_access_to_browse_copy_an">O Expressive Files necessita de acesso a ficheiros para navegar, copiar e organizar ficheiros neste dispositivo.</string>
     <string name="compose_file_already_exists">O ficheiro já existe</string>

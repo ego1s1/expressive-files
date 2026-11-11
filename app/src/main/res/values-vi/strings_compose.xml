@@ -41,7 +41,6 @@
     <string name="compose_dynamic_color">Màu động</string>
     <string name="compose_encoding_used_for_archive_entry_names">Mã hóa được sử dụng cho tên mục lưu trữ</string>
     <string name="compose_enter_a_name">Nhập tên</string>
-    <string name="compose_exit_selection">Thoát khỏi lựa chọn</string>
     <string name="compose_exit_selection_mode">Thoát chế độ chọn</string>
     <string name="compose_expressive_files_needs_file_access_to_browse_copy_an">Tệp biểu cảm cần quyền truy cập tệp để duyệt, sao chép và sắp xếp tệp trên thiết bị này.</string>
     <string name="compose_file_already_exists">Tệp đã tồn tại</string>
