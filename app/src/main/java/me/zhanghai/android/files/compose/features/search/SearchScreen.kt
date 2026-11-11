@@ -113,10 +113,13 @@ private fun SearchHeader(
     val colorScheme = MaterialTheme.colorScheme
     val focusRequester = remember { FocusRequester() }
     val keyboardController = LocalSoftwareKeyboardController.current
-
-    LaunchedEffect(Unit) {
+    fun refocus() {
         focusRequester.requestFocus()
         keyboardController?.show()
+    }
+
+    LaunchedEffect(Unit) {
+        refocus()
     }
 
     Row(
@@ -193,8 +196,7 @@ private fun SearchHeader(
                     IconButton(
                         onClick = {
                             onQueryChange("")
-                            focusRequester.requestFocus()
-                            keyboardController?.show()
+                            refocus()
                         },
                         modifier = Modifier.size(SEARCH_ACTION_SIZE_DP.dp)
                     ) {
