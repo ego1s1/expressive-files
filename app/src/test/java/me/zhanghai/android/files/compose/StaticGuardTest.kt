@@ -557,9 +557,9 @@ class StaticGuardTest {
     @Test
     fun composeFiles_stayWithinContractSizeLimit() {
         // Contract rule 11 (~400 lines/file): keeps feature/state/components
-        // units reviewable and forces splits like SettingsSubScreens before
-        // they accrete. The integrator-owned ExpressiveFilesApp shell is the
-        // only exemption; every other over-limit file must split first.
+        // units reviewable and forces early splits before they accrete. The
+        // integrator-owned ExpressiveFilesApp shell is the only exemption;
+        // every other over-limit file must split first.
         val exempt = setOf("ExpressiveFilesApp.kt")
         val offenders = ktFiles()
             .filter { it.name !in exempt }
