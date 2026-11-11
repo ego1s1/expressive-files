@@ -30,13 +30,13 @@ Compose preview alone is not a migration.
 | Drawer / navigation | retired | `compose/features/navigation/BottomPillNav.kt`, `PillNavRail` | **migrated** | Floating pill on phones (Files/Locations/Settings) and a vertical pill rail at ≥600dp. Search moved to the app-bar; Recents/history and Favorites removed. Drawer and related plumbing are removed. See [NAVIGATION.md](NAVIGATION.md). |
 | Bookmarks | legacy home section under `navigation/` | `compose/features/navigation` + settings sub-screens | **migrated** | Storages and bookmarks live in Locations with native add/edit/delete/toggle sub-screens in settings. |
 | Settings | retired legacy menu (`SettingsActivity` now redirects) | `compose/features/settings` | **migrated** | Every legacy settings row is native: switches, choice dialogs (locale/night/ellipsize/root/encoding/APK action), default-folder dialog, storages/bookmarks/standard-folder sub-screens and reset. Legacy `SettingsActivity` only survives as a redirect for the system preferences action; the preference fragments, `settings.xml` and the storage/bookmark/standard-directory list activities are deleted. Server credential editors stay legacy (see Servers row). |
-| Onboarding / permissions | legacy first-run and rationale dialogs | `compose/features/onboarding` | **bridged** | A Compose rationale sheet exists but is not wired. Storage permission and SAF flows must keep the exact request/result contract. |
+| Onboarding / permissions | legacy first-run and rationale dialogs | `compose/features/onboarding` | **bridged** | The Compose rationale sheet is wired (shown until storage access is granted or dismissed). Storage permission and SAF flows keep the exact request/result contract. |
 | Properties | `fileproperties/` tabs | `compose/features/properties` | **bridged** | Basic file properties are routed from the file action sheet; checksum, permission, APK and media tabs still use the legacy dialog. |
-| Viewers (text / image / media / archive) | `viewer/` activities and fragments | `compose/features/viewer` | **bridged** | Image files open the Compose viewer; text, media, PDF and archive viewing still use legacy/external intents until parity and gestures are proven. |
+| Viewers (text / image / media / archive) | `viewer/` activities and fragments | `compose/features/viewer` | **bridged** | Text (`TextEditorScreen`) and image (`ComposeImageViewer`) files open Compose viewers; media, PDF and archive viewing still use legacy/external intents until parity and gestures are proven. |
 | Operations / conflicts | `filejob/`, `filelist/` conflict dialogs | `compose/features/operations` | **bridged** | Create/rename/delete use Compose confirmation UI and the frozen job engine; archive, conflict and batch-progress sheets still need wiring. |
 | Servers (SMB / FTP / SFTP / WebDAV) | `storage/` server editors, providers under `provider/` | `compose/features/settings` (server management); extraction to `compose/features/servers` requires integrator approval | **pending** | UI only. Provider implementations and credentials storage are frozen. |
 | FTP server | `ftpserver/FtpServerActivity`, `FtpServerFragment`, service and tile | `compose/features/settings` (FTP section); extraction to `compose/features/ftpserver` requires approval | **pending** | Service, notification, tile and receiver stay legacy; only the control screen moves. |
-| About / licenses | `about/AboutActivity`, `AboutFragment` | `compose/features/settings` | **bridged** | A Compose about screen exists but is not routed. Keep GPLv3 and upstream attribution visible; do not move license text behind a web-only link. |
+| About / licenses | `about/AboutActivity`, `AboutFragment` | `compose/features/settings` | **migrated** | The Compose about screen is routed (`ROUTE_ABOUT`, from Settings). Keep GPLv3 and upstream attribution visible; do not move license text behind a web-only link. |
 
 ## Navigation migration
 
@@ -46,16 +46,13 @@ geometry and component list; this tracker only records phase state.
 
 1. **Phase 1 — floating icon-only pill (shipped).** `BottomPillNav` owns
    Files/Locations/Settings with no persistent labels, ≥48dp targets,
-   selected-state semantics and tooltips. It is the production navigation on phones;
-   production path; the drawer remains behind the flag as the fallback. The pill is
-   hidden during selection, search, viewers and properties.
-2. **Phase 2 — Search as a destination (next).** Search becomes a fifth pill
-   destination. The file-list top bar keeps only back/title/subtitle; search, sort,
-   refresh and overflow leave the app bar. Sort and list/grid move to chips on the
-   breadcrumb row, with refresh behind that row's overflow and a pull-to-refresh
-   gesture. Expected files: `SearchScreen`/`SearchStates`, `BreadcrumbRow`,
-   `BreadcrumbActions`, plus edits to `BottomPillNav`, `FileListTopBar`,
-   `FileListScreen` and the integrator-owned `ExpressiveFilesApp`.
+   selected-state semantics and tooltips. It is the production navigation on
+   phones. The pill is hidden during selection, search, viewers and properties.
+2. **Phase 2 — Search as a destination (shipped).** Search is a `ROUTE_SEARCH`
+   destination rendering `SearchScreen`. The file-list top bar keeps only
+   back/title/subtitle; search, sort, refresh and overflow leave the app bar.
+   Sort and list/grid move to chips on the breadcrumb row, with refresh behind
+   that row's overflow and a pull-to-refresh gesture.
 3. **Phase 3 — retire the drawer and enable the rail (done).** `AppDrawer`, the
    fallback flag and `onOpenDrawer` plumbing are deleted. Promote
    `AppNavigationRail` at widths ≥600dp with Files/Locations/Settings
