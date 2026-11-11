@@ -6,7 +6,8 @@
 
 - **Phone:** floating pill navigation at the bottom with **Files · Locations · Settings**.
 - **Medium/expanded:** the same destinations become a vertical `PillNavRail` (≥600dp).
-- **Search** is not a destination. It lives behind the search icon in the file-list app bar.
+- **Search** is a route (`ROUTE_SEARCH`, overlay enter/exit), not a pill/rail
+  destination. It lives behind the search icon in the file-list app bar.
 - **History/Recents page: removed.** There is no `recents` route and no recents store.
 - **Favorites/home: removed.** There is no `favorites` route, no `FavoritesStore`,
   no star drawables, and no favorite rows in the file action sheet or Locations.
@@ -51,7 +52,7 @@
 
 | Responsibility | File |
 |---|---|
-| Destinations + pill/rail | `compose/features/navigation/BottomPillNav.kt` |
+| Destinations + pill/rail | `compose/features/navigation/BottomPillNav.kt` (`PillNavRail` lives in the same file) |
 | Locations hub | `compose/features/navigation/LocationsScreen.kt` |
 | Header | `compose/features/filelist/FileListTopBar.kt` |
 | Ancestor trail | `compose/features/filelist/Breadcrumbs.kt` |

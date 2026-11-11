@@ -54,9 +54,10 @@ geometry and component list; this tracker only records phase state.
    Sort and list/grid move to chips on the breadcrumb row, with refresh behind
    that row's overflow and a pull-to-refresh gesture.
 3. **Phase 3 — retire the drawer and enable the rail (done).** `AppDrawer`, the
-   fallback flag and `onOpenDrawer` plumbing are deleted. Promote
-   `AppNavigationRail` at widths ≥600dp with Files/Locations/Settings
-   plus Settings/About; keep Locations as the storage/bookmark hub.
+   fallback flag and `onOpenDrawer` plumbing are deleted (no `AppDrawer`
+   remains under `compose/`). `PillNavRail` (in `BottomPillNav.kt`) serves
+   widths ≥600dp with Files/Locations/Settings plus Settings/About; keep
+   Locations as the storage/bookmark hub.
 4. **Phase 4 — polish.** Use the theme motion tokens for pill selection and route
    transitions, add predictive back in the existing back-priority order, and verify
    RTL, 200% font scale, TalkBack, IME and FAB/navigation-bar clearance.
