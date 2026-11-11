@@ -72,7 +72,8 @@ fun FileGrid(
     ) {
         items(
             items = entries,
-            key = { entry -> entry.path }
+            key = { entry -> entry.path },
+            contentType = { entry -> entry.isDirectory }
         ) { entry ->
             FileGridTile(
                 entry = entry,

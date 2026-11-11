@@ -212,7 +212,8 @@ private fun FileListBody(
         ) {
             items(
                 items = displayEntries,
-                key = { entry -> entry.path }
+                key = { entry -> entry.path },
+                contentType = { entry -> entry.isDirectory }
             ) { entry ->
                 FileRow(
                     entry = entry,

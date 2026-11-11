@@ -63,17 +63,18 @@ fun LocationsScreen(
             ) {
                 sections.forEach { section ->
                     if (!section.title.isNullOrBlank()) {
-                        item(key = "header/${section.id}") {
+                        item(key = "header/${section.id}", contentType = "header") {
                             SectionLabel(section.title)
                         }
                     }
                     items(
                         items = section.entries,
-                        key = { "${section.id}/${it.id}" }
+                        key = { "${section.id}/${it.id}" },
+                        contentType = { "entry" }
                     ) { entry ->
                         LocationRow(entry = entry, onClick = { onEntryClick(entry) })
                     }
-                    item(key = "gap/${section.id}") {
+                    item(key = "gap/${section.id}", contentType = "gap") {
                         Spacer(Modifier.height(8.dp))
                     }
                 }

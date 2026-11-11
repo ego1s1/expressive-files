@@ -67,7 +67,8 @@ fun Breadcrumbs(
     ) {
         itemsIndexed(
             items = breadcrumbs,
-            key = { _, crumb -> crumb.path }
+            key = { _, crumb -> crumb.path },
+            contentType = { _, _ -> "crumb" }
         ) { index, crumb ->
             val isCurrent = crumb.isCurrent
             Row(

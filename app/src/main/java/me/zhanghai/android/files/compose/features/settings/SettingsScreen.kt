@@ -70,12 +70,12 @@ fun SettingsScreen(
             contentPadding = PaddingValues(bottom = 112.dp)
         ) {
             if (sections.isEmpty()) {
-                item(key = "empty-state") {
+                item(key = "empty-state", contentType = "empty") {
                     SettingsEmptyState(isSearching = query.isNotEmpty())
                 }
             } else {
                 sections.forEach { section ->
-                    item(key = "header-${section.id}") {
+                    item(key = "header-${section.id}", contentType = "header") {
                         SettingsSectionHeader(
                             title = section.title,
                             modifier = Modifier.padding(horizontal = 16.dp)
@@ -83,7 +83,8 @@ fun SettingsScreen(
                     }
                     itemsIndexed(
                         items = section.items,
-                        key = { _, item -> "${section.id}/${item.key}" }
+                        key = { _, item -> "${section.id}/${item.key}" },
+                        contentType = { _, item -> item.kind }
                     ) { index, item ->
                         Box(
                             modifier = Modifier.padding(
@@ -99,12 +100,12 @@ fun SettingsScreen(
                             )
                         }
                     }
-                    item(key = "gap-${section.id}") {
+                    item(key = "gap-${section.id}", contentType = "gap") {
                         Spacer(modifier = Modifier.height(8.dp))
                     }
                 }
             }
-            item(key = "about") {
+            item(key = "about", contentType = "about") {
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
