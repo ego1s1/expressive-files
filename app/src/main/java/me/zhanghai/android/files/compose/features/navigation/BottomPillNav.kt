@@ -54,9 +54,11 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.compose.icons.ExpressiveIcons
+import me.zhanghai.android.files.compose.theme.ExpressiveFilesPreview
 import me.zhanghai.android.files.compose.theme.ExpressiveMotion
 import me.zhanghai.android.files.compose.theme.rememberMotionEnabled
 
@@ -278,3 +280,25 @@ private class BottomNavDestination(
     val icon: ImageVector? = null,
     val iconRes: Int = 0
 )
+
+@Preview(name = "Bottom pill - files selected", showBackground = true)
+@Composable
+private fun BottomPillNavPreview() {
+    ExpressiveFilesPreview {
+        BottomPillNav(
+            currentRoute = "files",
+            onNavigate = {}
+        )
+    }
+}
+
+@Preview(name = "Pill rail - files selected", showBackground = true)
+@Composable
+private fun PillNavRailPreview() {
+    ExpressiveFilesPreview {
+        PillNavRail(
+            currentRoute = "files",
+            onNavigate = {}
+        )
+    }
+}
