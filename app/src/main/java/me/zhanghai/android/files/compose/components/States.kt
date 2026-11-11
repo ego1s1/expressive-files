@@ -52,7 +52,7 @@ fun rememberDebouncedLoading(
     delayMillis: Long = 200L
 ): Boolean {
     var visible by remember { mutableStateOf(false) }
-    LaunchedEffect(loading) {
+    LaunchedEffect(loading, delayMillis) {
         if (loading) {
             delay(delayMillis)
             visible = true

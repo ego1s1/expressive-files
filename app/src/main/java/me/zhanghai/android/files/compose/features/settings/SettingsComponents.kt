@@ -42,6 +42,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
@@ -186,14 +187,16 @@ internal fun SettingsSectionHeader(
 internal fun settingsRowShape(index: Int, count: Int): Shape {
     val outer = MaterialTheme.shapes.large.topStart
     // Inner rows are square so grouped rows merge into one seamless card.
-    val top = if (index == 0) outer else ZeroCornerSize
-    val bottom = if (index == count - 1) outer else ZeroCornerSize
-    return RoundedCornerShape(
-        topStart = top,
-        topEnd = top,
-        bottomEnd = bottom,
-        bottomStart = bottom
-    )
+    return remember(index, count, outer) {
+        val top = if (index == 0) outer else ZeroCornerSize
+        val bottom = if (index == count - 1) outer else ZeroCornerSize
+        RoundedCornerShape(
+            topStart = top,
+            topEnd = top,
+            bottomEnd = bottom,
+            bottomStart = bottom
+        )
+    }
 }
 
 @Composable
