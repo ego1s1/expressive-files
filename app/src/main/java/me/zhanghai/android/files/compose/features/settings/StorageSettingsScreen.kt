@@ -61,7 +61,7 @@ fun StorageSettingsScreen(
     onDelete: (Storage) -> Unit
 ) {
     val storages by Settings.STORAGES.observeAsState(Settings.STORAGES.valueCompat)
-    var pendingDelete by rememberSaveable { mutableStateOf<Int?>(null) }
+    var pendingDelete by rememberSaveable { mutableStateOf<Long?>(null) }
     ExpressiveScaffold(
         title = stringResource(R.string.settings_storages_title),
         onNavigateUp = onBack,
@@ -131,10 +131,7 @@ fun StorageSettingsScreen(
                             }
                         }
                         IconButton(
-                            onClick = {
-                                pendingDelete = storages.indexOfFirst { it.id == storage.id }
-                                    .takeIf { it >= 0 }
-                            }
+                            onClick = { pendingDelete = storage.id }
                         ) {
                             Icon(
                                 imageVector = Icons.Filled.Delete,
@@ -147,9 +144,9 @@ fun StorageSettingsScreen(
             }
         }
     }
-    val deleteIndex = pendingDelete
-    if (deleteIndex != null) {
-        val target = storages.getOrNull(deleteIndex)
+    val deleteId = pendingDelete
+    if (deleteId != null) {
+        val target = storages.find { it.id == deleteId }
         if (target == null) {
             pendingDelete = null
         } else {
