@@ -1423,7 +1423,6 @@ private fun TwoPaneDetails(
     file: FileItem?,
     modifier: Modifier = Modifier
 ) {
-    val context = LocalContext.current
     Surface(
         modifier = modifier,
         color = MaterialTheme.colorScheme.surface
