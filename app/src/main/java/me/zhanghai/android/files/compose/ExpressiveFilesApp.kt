@@ -690,7 +690,7 @@ fun ExpressiveFilesApp(
                     modifier = Modifier
                         .fillMaxSize()
                         .background(
-                            Color.Black.copy(alpha = 0.45f * (1f - revealAmount))
+                            MaterialTheme.colorScheme.scrim.copy(alpha = 0.45f * (1f - revealAmount))
                         )
                 )
             }

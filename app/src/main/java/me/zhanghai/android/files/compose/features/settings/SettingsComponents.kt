@@ -359,7 +359,7 @@ private fun SettingsItemIcon(
     }
     val vector = item.icon
     Surface(
-        shape = RoundedCornerShape(12.dp),
+        shape = MaterialTheme.shapes.medium,
         color = containerColor,
         contentColor = contentColor,
         modifier = Modifier.size(40.dp)
