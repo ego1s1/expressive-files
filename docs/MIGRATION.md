@@ -116,8 +116,9 @@ A surface may move from **pending** or **bridged** to **migrated** only when:
 
 ## Order of work
 
-1. **Shell and read-only surfaces** — theme, file list, breadcrumbs, drawer, home,
-   properties, viewers. No behavior change to the job engine.
+1. **Shell and read-only surfaces** — theme, file list, breadcrumbs,
+   navigation (retiring the drawer for the pill/rail), Locations (replacing
+   home), properties, viewers. No behavior change to the job engine.
 2. **Mutating file actions** — rename, create, delete, copy/move, archive, extract;
    conflict handling stays on the existing engine.
 3. **Remote and server management** — server editors and FTP control, with providers
