@@ -1,0 +1,156 @@
+/*
+ * Copyright (c) 2026 Expressive Files contributors
+ * All Rights Reserved.
+ */
+
+package me.zhanghai.android.files.compose
+
+import java.io.File
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/**
+ * Source-tree regression guards for the token contract (DESIGN.md "tokens, not
+ * literals" + COMPOSE_CONTRACT.md rules). These are intentionally pure JVM tests
+ * that scan `compose/` sources: a new hardcoded color, `sp` size, non-mirrored
+ * chevron, or off-home `spring()` should fail here before any screenshot test.
+ *
+ * Known exceptions are allowlisted with reasons below; extending the allowlist
+ * requires a decision record, not a silent addition.
+ */
+class StaticGuardTest {
+
+    private fun composeDir(): File {
+        val candidates = sequence {
+            var dir: File? = File(System.getProperty("user.dir"))
+            repeat(5) {
+                if (dir != null) {
+                    yield(File(dir, "src/main/java/me/zhanghai/android/files/compose"))
+                    yield(File(dir, "app/src/main/java/me/zhanghai/android/files/compose"))
+                    dir = dir.parentFile
+                }
+            }
+        }
+        return candidates.firstOrNull { it.isDirectory }
+            ?: throw IllegalStateException(
+                "Cannot locate compose/ sources from user.dir=" +
+                    System.getProperty("user.dir")
+            )
+    }
+
+    private fun ktFiles(): List<File> =
+        composeDir().walkTopDown()
+            .filter { it.isFile && it.extension == "kt" }
+            .toList()
+
+    private fun relative(file: File): String {
+        val base = composeDir().toURI()
+        return base.relativize(file.toURI()).path
+    }
+
+    @Test
+    fun noColorHexOutsideTheme() {
+        val offenders = ktFiles()
+            .filter { it.readText().contains("Color(0x") }
+            .map { relative(it) }
+            .filter { !it.startsWith("theme/") }
+        assertTrue(
+            "Color(0x...) outside theme/: $offenders. " +
+                "Add the token to compose/theme instead.",
+            offenders.isEmpty()
+        )
+    }
+
+    @Test
+    fun noFontSizeLiterals() {
+        val sp = Regex("""\.sp\b""")
+        val fontSize = Regex("""fontSize\s*=""")
+        val offenders = ktFiles()
+            .filter { f ->
+                val text = f.readText()
+                sp.containsMatchIn(text) || fontSize.containsMatchIn(text)
+            }
+            .map { relative(it) }
+        assertTrue(
+            "Hardcoded font sizes (.sp / fontSize =) in: $offenders. " +
+                "Use MaterialTheme.typography only.",
+            offenders.isEmpty()
+        )
+    }
+
+    @Test
+    fun noNonMirroredDirectionalIcons() {
+        val offenders = ktFiles()
+            .filter { f ->
+                val text = f.readText()
+                text.contains("Icons.Filled.KeyboardArrowRight") ||
+                    text.contains("Icons.Filled.ArrowBack")
+            }
+            .map { relative(it) }
+        assertTrue(
+            "Non-mirrored directional icons in: $offenders. " +
+                "Use Icons.AutoMirrored.Filled.* for RTL.",
+            offenders.isEmpty()
+        )
+    }
+
+    @Test
+    fun noSpringOutsideMotionScheme() {
+        val offenders = ktFiles()
+            .filter { it.readText().contains("spring(") }
+            .map { relative(it) }
+            .filter { it != "theme/Motion.kt" }
+        assertTrue(
+            "spring() outside theme/Motion.kt: $offenders. " +
+                "Use ExpressiveMotion.spatial()/effects() instead.",
+            offenders.isEmpty()
+        )
+    }
+
+    @Test
+    fun noNewHardcodedMonochrome() {
+        // Allowlisted: theme variant (Theme.kt), vector fill tinted by callers
+        // (ExpressiveIcons.kt), and the documented black media canvas
+        // (ImageViewerScreen.kt). Any new file here is a regression.
+        val expected = setOf(
+            "theme/Theme.kt",
+            "icons/ExpressiveIcons.kt",
+            "features/viewer/ImageViewerScreen.kt"
+        )
+        val actual = ktFiles()
+            .filter { f ->
+                val text = f.readText()
+                text.contains("Color.Black") || text.contains("Color.White")
+            }
+            .map { relative(it) }
+            .toSet()
+        assertEquals(
+            "Color.Black/White allowlist changed (actual=$actual). " +
+                "Use colorScheme tokens; extend the allowlist only with a reason.",
+            expected,
+            actual
+        )
+    }
+
+    @Test
+    fun noNumericRoundedCornersOutsideShapeScale() {
+        // Only the predictive-back card morph in ExpressiveFilesApp.kt may
+        // compute a radius (36.dp * progress); it cannot be a static token.
+        // SettingsComponents.kt:191 derives from shapes.large (no digits) and
+        // is therefore not matched by the numeric pattern below.
+        val numeric = Regex("""RoundedCornerShape\s*\(\s*\d""")
+        val offenders = ktFiles()
+            .filter { f ->
+                numeric.containsMatchIn(f.readText()) &&
+                    relative(f) != "theme/Shape.kt" &&
+                    relative(f) != "ExpressiveFilesApp.kt"
+            }
+            .map { relative(it) }
+        assertTrue(
+            "Numeric RoundedCornerShape(...) outside theme/Shape.kt: $offenders. " +
+                "Use MaterialTheme.shapes.*.",
+            offenders.isEmpty()
+        )
+    }
+}
