@@ -12,7 +12,6 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -96,9 +95,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import java8.nio.file.Path
 import java8.nio.file.Paths
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.withContext
 import kotlinx.coroutines.launch
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.compose.features.filelist.CreateFabButton
@@ -140,6 +137,8 @@ import me.zhanghai.android.files.compose.state.SettingsStateBuilder
 import me.zhanghai.android.files.compose.state.SnapshotHistory
 import me.zhanghai.android.files.compose.state.applySettingChoice
 import me.zhanghai.android.files.compose.state.applySettingSwitch
+import me.zhanghai.android.files.compose.state.decodeBoundedBitmap
+import me.zhanghai.android.files.compose.state.loadTextFileContent
 import me.zhanghai.android.files.compose.state.mapFileListState
 import me.zhanghai.android.files.compose.state.putDefaultDirectory
 import me.zhanghai.android.files.compose.state.resetDefaultDirectory
@@ -168,7 +167,6 @@ import me.zhanghai.android.files.navigation.BookmarkDirectories
 import me.zhanghai.android.files.navigation.BookmarkDirectory
 import me.zhanghai.android.files.navigation.StandardDirectoriesLiveData
 import me.zhanghai.android.files.navigation.StandardDirectory
-import me.zhanghai.android.files.provider.common.newInputStream
 import me.zhanghai.android.files.provider.root.RootStrategy
 import me.zhanghai.android.files.settings.Settings
 import me.zhanghai.android.files.storage.AddStorageDialogActivity
@@ -341,17 +339,7 @@ fun ExpressiveFilesApp(
     LaunchedEffect(textEditorFile, textEditorReload) {
         val file = textEditorFile ?: return@LaunchedEffect
         textEditorContent = null
-        textEditorContent = withContext(Dispatchers.IO) {
-            runCatching {
-                if (file.attributes.size() > 1024L * 1024L) {
-                    null
-                } else {
-                    file.path.newInputStream().use { stream ->
-                        stream.readBytes().toString(Charsets.UTF_8)
-                    }
-                }
-            }.getOrNull()
-        }
+        textEditorContent = loadTextFileContent(file)
         textEditorDirty = false
     }
 
@@ -1299,29 +1287,6 @@ fun ExpressiveFilesApp(
     }
 }
 
-/** Maximum preview dimension so large photos are downsampled instead of decoded at full size. */
-private const val IMAGE_PREVIEW_MAX_DIMENSION = 2048
-
-/**
- * Decodes [file] with `inSampleSize` downsampling so the preview never holds a full-resolution
- * bitmap in memory. Returns null when the image cannot be decoded.
- */
-private fun decodeBoundedBitmap(file: FileItem): Bitmap? {
-    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-    file.path.newInputStream().use { BitmapFactory.decodeStream(it, null, bounds) }
-    if (bounds.outWidth <= 0 || bounds.outHeight <= 0) {
-        return null
-    }
-    var sampleSize = 1
-    while (bounds.outWidth / sampleSize > IMAGE_PREVIEW_MAX_DIMENSION ||
-        bounds.outHeight / sampleSize > IMAGE_PREVIEW_MAX_DIMENSION
-    ) {
-        sampleSize *= 2
-    }
-    val options = BitmapFactory.Options().apply { inSampleSize = sampleSize }
-    return file.path.newInputStream().use { BitmapFactory.decodeStream(it, null, options) }
-}
-
 @Composable
 private fun ComposeImageViewer(
     file: FileItem,
@@ -1331,9 +1296,7 @@ private fun ComposeImageViewer(
     onInfo: () -> Unit
 ) {
     val bitmap by produceState<Bitmap?>(initialValue = null, file) {
-        value = withContext(Dispatchers.IO) {
-            runCatching { decodeBoundedBitmap(file) }.getOrNull()
-        }
+        value = decodeBoundedBitmap(file)
     }
     ImageViewerScreen(
         bitmap = bitmap,

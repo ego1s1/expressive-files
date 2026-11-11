@@ -223,6 +223,32 @@ class StaticGuardTest {
     }
 
     @Test
+    fun composeIo_useInjectedDispatchers() {
+        // Non-VM dispatcher P0 slice: the Compose shell inlined
+        // withContext(Dispatchers.IO) reads; the IO now lives in
+        // FileContentLoader helpers with injected dispatchers.
+        val file = composeDir().resolve("ExpressiveFilesApp.kt")
+        assertTrue("Missing shell: ${file.path}", file.isFile)
+        val text = file.readText()
+        assertTrue(
+            "ExpressiveFilesApp must load text through the helper.",
+            text.contains("loadTextFileContent(")
+        )
+        assertTrue(
+            "ExpressiveFilesApp must decode bitmaps through the helper.",
+            text.contains("decodeBoundedBitmap(")
+        )
+        assertTrue(
+            "ExpressiveFilesApp regressed to Dispatchers.IO.",
+            !text.contains("Dispatchers.IO")
+        )
+        assertTrue(
+            "ExpressiveFilesApp regressed to Dispatchers.Default.",
+            !text.contains("Dispatchers.Default")
+        )
+    }
+
+    @Test
     fun bomTriple_staysCoordinated() {
         // BOM coordination P0 slice: the mixed pair only works as a triple
         // (alpha BOM + explicit M3 RC + activity/lifecycle alphas). A drive-by
