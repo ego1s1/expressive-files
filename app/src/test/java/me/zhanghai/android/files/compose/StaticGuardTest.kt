@@ -555,6 +555,25 @@ class StaticGuardTest {
     }
 
     @Test
+    fun composeFiles_stayWithinContractSizeLimit() {
+        // Contract rule 11 (~400 lines/file): keeps feature/state/components
+        // units reviewable and forces splits like SettingsSubScreens before
+        // they accrete. The integrator-owned ExpressiveFilesApp shell is the
+        // only exemption; every other over-limit file must split first.
+        val exempt = setOf("ExpressiveFilesApp.kt")
+        val offenders = ktFiles()
+            .filter { it.name !in exempt }
+            .map { it to it.readLines().size }
+            .filter { (_, lines) -> lines > 400 }
+            .map { (file, lines) -> "${relative(file)}: $lines lines" }
+        assertTrue(
+            "Compose files over the ~400-line contract limit (split first, " +
+                "only ExpressiveFilesApp.kt is exempt): $offenders",
+            offenders.isEmpty()
+        )
+    }
+
+    @Test
     fun icons_stayWithinAllowlistOutsideSettingsBuilder() {
         // Icon contract P1 slice: feature/components/theme code may only use
         // the baseline allowlist in docs/COMPOSE_CONTRACT.md (core vectors +
