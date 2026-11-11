@@ -90,4 +90,21 @@ class FileRowTest {
 
         composeRule.onNodeWithText("photo.jpg").assertExists()
     }
+
+    @Test
+    fun highlightQuery_keepsRowReadable() {
+        composeRule.setContent {
+            ExpressiveFilesTheme(dynamicColor = false) {
+                FileRow(
+                    entry = FileEntryUi(path = "/tmp/report.txt", name = "report.txt"),
+                    onClick = {},
+                    onLongClick = {},
+                    onMenuClick = {},
+                    highlightQuery = "port"
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("report.txt").assertExists()
+    }
 }

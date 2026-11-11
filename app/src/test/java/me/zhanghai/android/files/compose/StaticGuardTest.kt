@@ -347,6 +347,18 @@ class StaticGuardTest {
     }
 
     @Test
+    fun searchResults_highlightMatches() {
+        // Search must pass its query into FileRow so matches render with
+        // emphasis instead of plain text.
+        val file = composeDir().resolve("features/search/SearchScreen.kt")
+        assertTrue("Missing SearchScreen: ${file.path}", file.isFile)
+        assertTrue(
+            "SearchScreen must forward its query for match highlighting.",
+            file.readText().contains("highlightQuery")
+        )
+    }
+
+    @Test
     fun backHandlers_routeThroughResolver() {
         // NavHost prep: both back handlers must decide via resolveBackDestination
         // rather than duplicating the priority when(). Exactly two call sites

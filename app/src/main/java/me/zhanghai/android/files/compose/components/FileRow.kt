@@ -29,6 +29,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -38,6 +39,9 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -64,7 +68,8 @@ fun FileRow(
     onClick: () -> Unit,
     onLongClick: () -> Unit,
     onMenuClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    highlightQuery: String? = null
 ) {
     val colorScheme = MaterialTheme.colorScheme
     val containerColor = if (entry.isSelected) {
@@ -76,6 +81,21 @@ fun FileRow(
         colorScheme.onSecondaryContainer
     } else {
         colorScheme.onSurface
+    }
+    val title: AnnotatedString = remember(entry.name, highlightQuery) {
+        val query = highlightQuery
+        if (query.isNullOrEmpty()) {
+            AnnotatedString(entry.name)
+        } else {
+            highlightMatches(
+                entry.name,
+                query,
+                SpanStyle(
+                    fontWeight = FontWeight.Bold,
+                    background = colorScheme.secondaryContainer
+                )
+            )
+        }
     }
     val supportingColor = if (entry.isSelected) {
         colorScheme.onSecondaryContainer
@@ -116,7 +136,7 @@ fun FileRow(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    text = entry.name,
+                    text = title,
                     modifier = Modifier.weight(1f),
                     color = titleColor,
                     style = MaterialTheme.typography.bodyLarge,

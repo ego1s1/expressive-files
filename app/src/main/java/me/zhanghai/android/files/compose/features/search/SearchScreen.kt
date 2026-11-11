@@ -242,7 +242,8 @@ private fun SearchBody(
                     entry = entry,
                     onClick = { onEntryClick(entry) },
                     onLongClick = { onEntryLongClick(entry) },
-                    onMenuClick = { onEntryMenu(entry) }
+                    onMenuClick = { onEntryMenu(entry) },
+                    highlightQuery = query.ifBlank { null }
                 )
             }
         }
