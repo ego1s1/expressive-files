@@ -209,5 +209,16 @@ class StaticGuardTest {
             "TextEditorViewModel regressed to Dispatchers.Default.",
             !text.contains("Dispatchers.Default")
         )
+        val geocoderFile = base.resolve("util/GeocoderExtensions.kt")
+        assertTrue("Missing migrated helper: ${geocoderFile.path}", geocoderFile.isFile)
+        val geocoderText = geocoderFile.readText()
+        assertTrue(
+            "GeocoderExtensions must use dispatchers.io.",
+            geocoderText.contains("dispatchers.io")
+        )
+        assertTrue(
+            "GeocoderExtensions regressed to Dispatchers.IO.",
+            !geocoderText.contains("Dispatchers.IO")
+        )
     }
 }

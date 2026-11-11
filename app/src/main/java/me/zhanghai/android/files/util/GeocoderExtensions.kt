@@ -7,7 +7,6 @@ package me.zhanghai.android.files.util
 
 import android.location.Address
 import android.location.Geocoder
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.IOException
 
@@ -17,9 +16,10 @@ val isGeocoderPresent by lazy { Geocoder.isPresent() }
 suspend fun Geocoder.awaitGetFromLocation(
     latitude: Double,
     longitude: Double,
-    maxResults: Int
+    maxResults: Int,
+    dispatchers: CoroutineDispatchers = CoroutineDispatchers()
 ): List<Address> =
-    withContext(Dispatchers.IO) {
+    withContext(dispatchers.io) {
         getFromLocation(latitude, longitude, maxResults)
             ?: throw IOException(NullPointerException())
     }
