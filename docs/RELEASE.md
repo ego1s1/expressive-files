@@ -7,7 +7,6 @@ compileSdk 37.
 
 - JDK 21 (`JAVA_HOME` must point to it)
 - Android SDK 37, build-tools 37.0.0, NDK 27.2.12479018
-- Initialized submodules
 - Material3 is pinned to `1.5.0-rc01`; do not rely on the Compose BOM for it. The
   Compose backend tracks the alpha BOM (`compose-bom-alpha:2026.11.00`).
 

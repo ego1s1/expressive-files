@@ -9,7 +9,6 @@ is called migrated.
 
 - JDK 21 (`JAVA_HOME` points to a JDK 21 installation)
 - Android SDK 37 with build-tools 37.0.0 and NDK 27.2.12479018
-- Git submodules initialized (`git submodule update --init --recursive`)
 
 The project uses Gradle 9.6 and AGP 9.4.1. Do not downgrade the JDK to satisfy an old
 toolchain; the build targets Java 11 bytecode with core library desugaring.

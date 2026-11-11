@@ -26,7 +26,6 @@ Requirements:
 
 - JDK 21
 - Android SDK 37 with build-tools 37.0.0 and NDK 27.2.12479018
-- Initialized submodules
 
 ```bash
 export JAVA_HOME=$(/usr/libexec/java_home -v 21)
