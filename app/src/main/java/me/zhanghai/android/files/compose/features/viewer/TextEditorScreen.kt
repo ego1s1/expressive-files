@@ -42,8 +42,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import me.zhanghai.android.files.R
+import me.zhanghai.android.files.compose.theme.ExpressiveFilesPreview
 
 
 
@@ -196,5 +198,21 @@ private fun TextEditorStatusBar(
                 color = MaterialTheme.colorScheme.primary
             )
         }
+    }
+}
+
+@Preview(name = "Text editor - dirty", showBackground = true)
+@Composable
+private fun TextEditorScreenPreview() {
+    ExpressiveFilesPreview {
+        TextEditorScreen(
+            title = "notes.txt",
+            text = "Buy milk.\nCall Ada.",
+            isDirty = true,
+            onTextChange = {},
+            onSave = {},
+            onReload = {},
+            onBack = {}
+        )
     }
 }

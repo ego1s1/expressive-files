@@ -33,8 +33,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import me.zhanghai.android.files.compose.components.ExpressiveSheet
+import me.zhanghai.android.files.compose.theme.ExpressiveFilesPreview
 import me.zhanghai.android.files.R
 
 /**
@@ -137,6 +139,20 @@ private fun PermissionBenefit(text: String) {
             modifier = Modifier.weight(1f),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurface
+        )
+    }
+}
+
+@Preview(name = "Permission rationale", showBackground = true)
+@Composable
+private fun PermissionRationaleSheetPreview() {
+    ExpressiveFilesPreview {
+        PermissionRationaleSheet(
+            title = "Allow access to your files",
+            body = "Expressive Files needs file access to browse, copy and organize your documents.",
+            primaryLabel = "Continue",
+            onPrimary = {},
+            onDismiss = {}
         )
     }
 }

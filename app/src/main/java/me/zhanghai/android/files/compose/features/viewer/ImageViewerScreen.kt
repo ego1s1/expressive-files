@@ -45,8 +45,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import me.zhanghai.android.files.R
+import me.zhanghai.android.files.compose.theme.ExpressiveFilesPreview
 
 // The image canvas is always black, so its foreground colors deliberately do not
 // follow the light/dark color scheme.
@@ -233,5 +235,21 @@ private fun ImageViewerToolbar(
                 )
             }
         }
+    }
+}
+
+@Preview(name = "Image viewer - loading", showBackground = true)
+@Composable
+private fun ImageViewerScreenPreview() {
+    ExpressiveFilesPreview {
+        ImageViewerScreen(
+            bitmap = null,
+            title = "photo.jpg",
+            subtitle = "1 / 1",
+            onBack = {},
+            onShare = {},
+            onDelete = {},
+            onInfo = {}
+        )
     }
 }

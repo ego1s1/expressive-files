@@ -34,11 +34,13 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.compose.model.DrawerEntryUi
 import me.zhanghai.android.files.compose.model.DrawerSectionUi
 import me.zhanghai.android.files.compose.model.NavigationUiState
+import me.zhanghai.android.files.compose.theme.ExpressiveFilesPreview
 
 /**
  * Storage and bookmark hub. This replaces the drawer's shortcut sections now that global
@@ -180,5 +182,34 @@ private fun LocationRow(
             .clip(MaterialTheme.shapes.medium)
             .semantics { selected = entry.selected }
     )
+}
+
+@Preview(name = "Locations - storages", showBackground = true)
+@Composable
+private fun LocationsScreenPreview() {
+    ExpressiveFilesPreview {
+        LocationsScreen(
+            state = NavigationUiState(
+                sections = listOf(
+                    DrawerSectionUi(
+                        id = "storages",
+                        title = "Storage",
+                        entries = listOf(
+                            DrawerEntryUi(
+                                id = "/storage/emulated/0",
+                                title = "Internal storage",
+                                selected = true
+                            ),
+                            DrawerEntryUi(
+                                id = "/storage/sdcard",
+                                title = "SD card"
+                            )
+                        )
+                    )
+                )
+            ),
+            onEntryClick = {}
+        )
+    }
 }
 
