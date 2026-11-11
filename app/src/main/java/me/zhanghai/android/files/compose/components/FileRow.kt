@@ -40,6 +40,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import coil.compose.AsyncImage
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.compose.model.FileEntryUi
 
@@ -161,9 +162,14 @@ fun FileRow(
 }
 
 /**
- * Loads the model-provided icon, with a safe fallback for hosts that do not provide one.
+ * Loads the model-provided thumbnail with Coil, falling back to the file-type icon.
  *
- * The icon is decorative: the entry name right next to it is the accessible label.
+ * When [entry.thumbnailKey] is null (directories, unsupported types) the icon renders
+ * directly, exactly as before. Otherwise Coil loads the path with the default fetchers
+ * (local files and `content://` documents resolve; anything else fails fast) and the
+ * same icon is used as both placeholder and error fallback, so a failed load renders
+ * exactly the icon UI. The icon is decorative: the entry name right next to it is the
+ * accessible label.
  */
 @Composable
 internal fun FileEntryIcon(
@@ -175,12 +181,25 @@ internal fun FileEntryIcon(
         entry.isDirectory -> R.drawable.file_directory_icon
         else -> R.drawable.file_generic_icon
     }
-    Image(
-        painter = painterResource(iconRes),
-        contentDescription = null,
-        modifier = modifier,
-        contentScale = ContentScale.Fit
-    )
+    val fallback = painterResource(iconRes)
+    val thumbnailKey = entry.thumbnailKey
+    if (thumbnailKey == null) {
+        Image(
+            painter = fallback,
+            contentDescription = null,
+            modifier = modifier,
+            contentScale = ContentScale.Fit
+        )
+    } else {
+        AsyncImage(
+            model = thumbnailKey,
+            contentDescription = null,
+            modifier = modifier,
+            placeholder = fallback,
+            error = fallback,
+            contentScale = ContentScale.Crop
+        )
+    }
 }
 
 @Composable

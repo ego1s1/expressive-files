@@ -16,6 +16,7 @@ import me.zhanghai.android.files.file.formatShort
 import me.zhanghai.android.files.file.icon
 import me.zhanghai.android.files.filelist.BreadcrumbData
 import me.zhanghai.android.files.filelist.name
+import me.zhanghai.android.files.filelist.supportsThumbnail
 import me.zhanghai.android.files.provider.archive.isArchivePath
 import me.zhanghai.android.files.util.Stateful
 
@@ -24,8 +25,18 @@ import me.zhanghai.android.files.util.Stateful
  *
  * Symlink state is taken from the no-follow attributes so a link to a file is still rendered as a
  * link, while the icon and size use the followed attributes just like the legacy adapter.
+ * `thumbnailKey` is the filesystem path for entries the legacy thumbnail pipeline supports;
+ * [me.zhanghai.android.files.compose.components.FileEntryIcon] loads it with Coil and falls
+ * back to the file-type icon when the load fails.
  */
-fun FileItem.toFileEntryUi(context: Context, selected: Boolean): FileEntryUi {
+fun FileItem.toFileEntryUi(context: Context, selected: Boolean): FileEntryUi =
+    toFileEntryUi(context, selected, supportsThumbnail)
+
+fun FileItem.toFileEntryUi(
+    context: Context,
+    selected: Boolean,
+    supportsThumbnail: Boolean
+): FileEntryUi {
     val isDirectory = attributes.isDirectory
     val supportingText = if (isDirectory) {
         null
@@ -45,7 +56,7 @@ fun FileItem.toFileEntryUi(context: Context, selected: Boolean): FileEntryUi {
         isHidden = isHidden,
         isArchive = path.isArchivePath,
         iconRes = mimeType.icon.resourceId,
-        thumbnailKey = null,
+        thumbnailKey = if (supportsThumbnail) path.toString() else null,
         badgeText = null
     )
 }

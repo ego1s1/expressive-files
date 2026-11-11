@@ -348,6 +348,23 @@ class StaticGuardTest {
     }
 
     @Test
+    fun fileRow_rendersThumbnails() {
+        // Compose thumbnail P0 slice: FileEntryIcon must load thumbnailKey
+        // with Coil and keep the icon as placeholder/error fallback.
+        val file = composeDir().resolve("components/FileRow.kt")
+        assertTrue("Missing FileRow: ${file.path}", file.isFile)
+        val text = file.readText()
+        assertTrue(
+            "FileRow must load thumbnails with Coil AsyncImage.",
+            text.contains("AsyncImage(")
+        )
+        assertTrue(
+            "FileRow must fall back to the icon when the load fails.",
+            text.contains("error =")
+        )
+    }
+
+    @Test
     fun bomTriple_staysCoordinated() {
         // BOM coordination P0 slice: the mixed pair only works as a triple
         // (alpha BOM + explicit M3 RC + activity/lifecycle alphas). A drive-by

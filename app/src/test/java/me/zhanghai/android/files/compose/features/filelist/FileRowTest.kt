@@ -68,4 +68,26 @@ class FileRowTest {
         composeRule.onNodeWithText("report.txt").performClick()
         assertTrue(clicked)
     }
+
+    @Test
+    fun thumbnailKey_rendersRowWithErrorFallback() {
+        // Under test there is no filesystem, so the Coil load fails and the
+        // error fallback (the file-type icon) must render instead of crashing.
+        composeRule.setContent {
+            ExpressiveFilesTheme(dynamicColor = false) {
+                FileRow(
+                    entry = FileEntryUi(
+                        path = "/tmp/photo.jpg",
+                        name = "photo.jpg",
+                        thumbnailKey = "/tmp/photo.jpg"
+                    ),
+                    onClick = {},
+                    onLongClick = {},
+                    onMenuClick = {}
+                )
+            }
+        }
+
+        composeRule.onNodeWithText("photo.jpg").assertExists()
+    }
 }

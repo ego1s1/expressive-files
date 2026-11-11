@@ -14,6 +14,12 @@ Read this before writing code. This is a parallel build: **file ownership is str
 - `androidx.compose.material:material-icons-core` + `material-icons-extended`
   (extended set is required for the settings iconography in
   `compose/state/SettingsStateBuilder.kt`; R8 strips unused vectors in release)
+- `io.coil-kt:coil-compose` (BOM-managed, same 2.7.0 as the View-system Coil
+  artifacts): renders file thumbnails in `components/FileEntryIcon` via the
+  default Coil fetchers, with the file-type icon as placeholder *and* error
+  fallback — so a failed load renders exactly today's icon UI. APK / video /
+  PDF parity with the legacy `PathAttributesFetcher` (app icon, video frame,
+  PDF page) is explicitly out of scope and tracked as a follow-up.
 - Existing app: `me.zhanghai.android.files` (namespace/R). New code lives in
   `me.zhanghai.android.files.compose.*`.
 
