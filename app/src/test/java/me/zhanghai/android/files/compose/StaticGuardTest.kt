@@ -153,4 +153,39 @@ class StaticGuardTest {
             offenders.isEmpty()
         )
     }
+
+    @Test
+    fun migratedViewModels_useInjectedDispatchers() {
+        // DI/testability P0 slice: TextEditorViewModel must honor the injected
+        // CoroutineDispatchers holder instead of hardcoding Dispatchers.IO /
+        // Dispatchers.Default. The ViewModel lives outside compose/, so resolve
+        // it from the compose dir's parent.
+        val file = composeDir().parentFile
+            .resolve("viewer/text/TextEditorViewModel.kt")
+        assertTrue(
+            "Missing migrated ViewModel: ${file.path}",
+            file.isFile
+        )
+        val text = file.readText()
+        assertTrue(
+            "TextEditorViewModel must take a CoroutineDispatchers holder.",
+            text.contains("CoroutineDispatchers")
+        )
+        assertTrue(
+            "TextEditorViewModel must use dispatchers.io.",
+            text.contains("dispatchers.io")
+        )
+        assertTrue(
+            "TextEditorViewModel must use dispatchers.default.",
+            text.contains("dispatchers.default")
+        )
+        assertTrue(
+            "TextEditorViewModel regressed to Dispatchers.IO.",
+            !text.contains("Dispatchers.IO")
+        )
+        assertTrue(
+            "TextEditorViewModel regressed to Dispatchers.Default.",
+            !text.contains("Dispatchers.Default")
+        )
+    }
 }

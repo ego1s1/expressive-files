@@ -11,7 +11,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import java8.nio.file.Path
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -27,6 +26,7 @@ import me.zhanghai.android.files.filejob.FileJobService
 import me.zhanghai.android.files.provider.common.readAllBytes
 import me.zhanghai.android.files.provider.common.size
 import me.zhanghai.android.files.util.ActionState
+import me.zhanghai.android.files.util.CoroutineDispatchers
 import me.zhanghai.android.files.util.DataState
 import me.zhanghai.android.files.util.isFinished
 import me.zhanghai.android.files.util.isReady
@@ -35,7 +35,10 @@ import me.zhanghai.android.files.util.toLoading
 import java.io.IOException
 import java.nio.charset.StandardCharsets
 
-class TextEditorViewModel(file: Path) : ViewModel() {
+class TextEditorViewModel(
+    file: Path,
+    val dispatchers: CoroutineDispatchers = CoroutineDispatchers()
+) : ViewModel() {
     private val _file = MutableStateFlow(file)
     val file = _file.asStateFlow()
 
@@ -75,7 +78,7 @@ class TextEditorViewModel(file: Path) : ViewModel() {
     private suspend fun mapFileToBytesState(file: Path) {
         _bytesState.value = _bytesState.value.toLoading()
         try {
-            val bytes = runInterruptible(Dispatchers.IO) {
+            val bytes = runInterruptible(dispatchers.io) {
                 val size = file.size()
                 if (size > MAX_FILE_SIZE) {
                     throw IOException("File size $size is too large")
@@ -105,7 +108,7 @@ class TextEditorViewModel(file: Path) : ViewModel() {
                         is DataState.Success -> {
                             _textState.value = _textState.value.toLoading()
                             try {
-                                val text = withContext(Dispatchers.Default) {
+                                val text = withContext(dispatchers.default) {
                                     String(bytesState.data, encoding)
                                 }
                                 currentCoroutineContext().ensureActive()
@@ -134,7 +137,7 @@ class TextEditorViewModel(file: Path) : ViewModel() {
             check(_writeFileState.value.isReady)
             val argument = path to text
             _writeFileState.value = ActionState.Running(argument)
-            val bytes = withContext(Dispatchers.Default) {
+            val bytes = withContext(dispatchers.default) {
                 text.toByteArray(encoding.value)
             }
             FileJobService.write(path, bytes, context) { successful ->
