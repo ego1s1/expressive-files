@@ -166,7 +166,8 @@ class StaticGuardTest {
             "storage/EditSmbServerViewModel.kt",
             "storage/EditSftpServerViewModel.kt",
             "storage/EditWebDavServerViewModel.kt",
-            "filejob/FileJobErrorViewModel.kt"
+            "filejob/FileJobErrorViewModel.kt",
+            "viewer/image/ImageViewerAdapter.kt"
         )
         for (relativePath in ioOnly) {
             val file = base.resolve(relativePath)
