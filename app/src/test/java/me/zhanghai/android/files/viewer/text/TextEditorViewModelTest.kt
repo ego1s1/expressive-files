@@ -5,15 +5,20 @@
 
 package me.zhanghai.android.files.viewer.text
 
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
 import kotlinx.coroutines.Dispatchers
 import me.zhanghai.android.files.compose.state.FakeTestPath
+import me.zhanghai.android.files.util.ActionState
 import me.zhanghai.android.files.util.CoroutineDispatchers
 import org.junit.Assert.assertSame
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowLooper
 
 /**
  * Coroutine-misuse regression guards (DI/testability P0 slice).
@@ -54,5 +59,29 @@ class TextEditorViewModelTest {
         )
         val viewModel = TextEditorViewModel(FakeTestPath("/note.txt"), dispatchers)
         assertSame(dispatchers, viewModel.dispatchers)
+    }
+
+    @Test
+    fun writeFileWhileRunning_recordsErrorInsteadOfCrashingScope() {
+        // The save button enables on dirty, not on ready, so a second tap
+        // while a save is in flight used to crash the whole viewModelScope on
+        // check(). The job is queued, never runs on device-less JVM (no file
+        // system for FileJobService), and stays Running here.
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val viewModel = viewModel()
+        viewModel.writeFile(FakeTestPath("/note.txt"), "hello", context)
+        ShadowLooper.idleMainLooper()
+        assertTrue(viewModel.writeFileState.value is ActionState.Running)
+
+        viewModel.writeFile(FakeTestPath("/note.txt"), "hello again", context)
+        ShadowLooper.idleMainLooper()
+
+        assertTrue(
+            "Second save while running must record Error, not crash the scope",
+            viewModel.writeFileState.value is ActionState.Error
+        )
+        // The scope stays usable afterwards.
+        viewModel.finishWritingFile()
+        assertTrue(viewModel.writeFileState.value is ActionState.Ready)
     }
 }

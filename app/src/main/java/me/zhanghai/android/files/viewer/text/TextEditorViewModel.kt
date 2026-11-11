@@ -134,8 +134,17 @@ class TextEditorViewModel(
 
     fun writeFile(path: Path, text: String, context: Context) {
         viewModelScope.launch {
-            check(_writeFileState.value.isReady)
+            // The save button enables on dirty, not on ready, so a second tap
+            // while a save is running would crash the whole scope on check().
+            // Record the failure instead; the UI resets to ready on error.
             val argument = path to text
+            if (!_writeFileState.value.isReady) {
+                _writeFileState.value = ActionState.Error(
+                    argument,
+                    IllegalStateException("writeFile while ${_writeFileState.value}")
+                )
+                return@launch
+            }
             _writeFileState.value = ActionState.Running(argument)
             val bytes = withContext(dispatchers.default) {
                 text.toByteArray(encoding.value)
