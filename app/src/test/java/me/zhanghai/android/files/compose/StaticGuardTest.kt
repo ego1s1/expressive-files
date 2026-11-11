@@ -553,4 +553,36 @@ class StaticGuardTest {
             )
         }
     }
+
+    @Test
+    fun icons_stayWithinAllowlistOutsideSettingsBuilder() {
+        // Icon contract P1 slice: feature/components/theme code may only use
+        // the baseline allowlist in docs/COMPOSE_CONTRACT.md (core vectors +
+        // AutoMirrored directionals). The extended set lives in
+        // state/SettingsStateBuilder.kt only. A new vector elsewhere must
+        // update the contract allowlist first, so the drift fails here.
+        val allowlisted = setOf(
+            "Add", "ArrowBack", "Check", "Clear", "Close", "Delete", "Edit",
+            "Folder", "Home", "Info", "KeyboardArrowDown", "KeyboardArrowRight",
+            "List", "MoreVert", "Person", "Refresh", "Search", "Settings",
+            "Share", "Warning"
+        )
+        val iconPattern = Regex("""Icons\.(?:AutoMirrored\.Filled|Filled)\.([A-Za-z]+)""")
+        val offenders = mutableListOf<String>()
+        for (file in ktFiles()) {
+            if (relative(file) == "state/SettingsStateBuilder.kt") {
+                continue
+            }
+            for (match in iconPattern.findAll(file.readText())) {
+                if (match.groupValues[1] !in allowlisted) {
+                    offenders.add("${relative(file)}: ${match.value}")
+                }
+            }
+        }
+        assertTrue(
+            "Non-allowlisted icons outside SettingsStateBuilder (update " +
+                "docs/COMPOSE_CONTRACT.md first): $offenders",
+            offenders.isEmpty()
+        )
+    }
 }
