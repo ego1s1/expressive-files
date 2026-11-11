@@ -158,10 +158,11 @@ class TextEditorViewModel(
     }
 
     fun finishWritingFile() {
-        viewModelScope.launch {
-            check(_writeFileState.value.isFinished)
-            _writeFileState.value = ActionState.Ready()
-        }
+        // Trivial synchronous reset: no coroutine needed. (Launching one here
+        // previously deferred the reset and let a failed check() crash the
+        // whole viewModelScope instead of failing fast at the call site.)
+        check(_writeFileState.value.isFinished)
+        _writeFileState.value = ActionState.Ready()
     }
 
     private var editTextSavedState: Parcelable? = null
