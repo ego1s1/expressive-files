@@ -15,8 +15,12 @@ import androidx.core.view.children
 import androidx.core.view.isGone
 import androidx.core.view.isInvisible
 import androidx.core.view.isVisible
+import androidx.lifecycle.findViewTreeLifecycleOwner
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import me.zhanghai.android.files.app.inputMethodManager
 
@@ -120,9 +124,21 @@ suspend fun View.fadeIn(force: Boolean = false) {
     }
 }
 
-fun View.fadeInUnsafe(force: Boolean = false) {
-    GlobalScope.launch(Dispatchers.Main.immediate) { fadeIn(force) }
+/**
+ * Launches view animation work on the main thread, bound to the view's
+ * lifecycle when it has one.
+ *
+ * Unlike a bare [GlobalScope] launch, the job is cancelled when the hosting
+ * lifecycle is destroyed, so animations started from a dying screen cannot
+ * touch its views afterwards. Views without a lifecycle owner (not attached
+ * to any lifecycle) keep the previous fire-and-forget behavior.
+ */
+fun View.launchAnimation(block: suspend CoroutineScope.() -> Unit): Job {
+    val scope = findViewTreeLifecycleOwner()?.lifecycleScope ?: GlobalScope
+    return scope.launch(Dispatchers.Main.immediate, block = block)
 }
+
+fun View.fadeInUnsafe(force: Boolean = false): Job = launchAnimation { fadeIn(force) }
 
 suspend fun View.fadeOut(force: Boolean = false, gone: Boolean = false) {
     animate().run {
@@ -143,9 +159,8 @@ suspend fun View.fadeOut(force: Boolean = false, gone: Boolean = false) {
     }
 }
 
-fun View.fadeOutUnsafe(force: Boolean = false, gone: Boolean = false) {
-    GlobalScope.launch(Dispatchers.Main.immediate) { fadeOut(force, gone) }
-}
+fun View.fadeOutUnsafe(force: Boolean = false, gone: Boolean = false): Job =
+    launchAnimation { fadeOut(force, gone) }
 
 suspend fun View.fadeToVisibility(visible: Boolean, force: Boolean = false, gone: Boolean = false) {
     if (visible) {
@@ -155,9 +170,8 @@ suspend fun View.fadeToVisibility(visible: Boolean, force: Boolean = false, gone
     }
 }
 
-fun View.fadeToVisibilityUnsafe(visible: Boolean, force: Boolean = false, gone: Boolean = false) {
-    GlobalScope.launch(Dispatchers.Main.immediate) { fadeToVisibility(visible, force, gone) }
-}
+fun View.fadeToVisibilityUnsafe(visible: Boolean, force: Boolean = false, gone: Boolean = false): Job =
+    launchAnimation { fadeToVisibility(visible, force, gone) }
 
 @SuppressLint("RtlHardcoded")
 suspend fun View.slideIn(gravity: Int, force: Boolean = false) {
@@ -178,9 +192,8 @@ suspend fun View.slideIn(gravity: Int, force: Boolean = false) {
     }
 }
 
-suspend fun View.slideInUnsafe(gravity: Int, force: Boolean = false) {
-    GlobalScope.launch(Dispatchers.Main.immediate) { slideIn(gravity, force) }
-}
+suspend fun View.slideInUnsafe(gravity: Int, force: Boolean = false): Job =
+    launchAnimation { slideIn(gravity, force) }
 
 @SuppressLint("RtlHardcoded")
 suspend fun View.slideOut(gravity: Int, force: Boolean = false, gone: Boolean = false) {
@@ -207,9 +220,8 @@ suspend fun View.slideOut(gravity: Int, force: Boolean = false, gone: Boolean = 
     }
 }
 
-fun View.slideOutUnsafe(gravity: Int, force: Boolean = false, gone: Boolean = false) {
-    GlobalScope.launch(Dispatchers.Main.immediate) { slideOut(gravity, force, gone) }
-}
+fun View.slideOutUnsafe(gravity: Int, force: Boolean = false, gone: Boolean = false): Job =
+    launchAnimation { slideOut(gravity, force, gone) }
 
 suspend fun View.slideToVisibility(
     gravity: Int,
@@ -229,11 +241,7 @@ fun View.slideToVisibilityUnsafe(
     visible: Boolean,
     force: Boolean = false,
     gone: Boolean = false
-) {
-    GlobalScope.launch(Dispatchers.Main.immediate) {
-        slideToVisibility(gravity, visible, force, gone)
-    }
-}
+): Job = launchAnimation { slideToVisibility(gravity, visible, force, gone) }
 
 fun View.showSoftInput() {
     inputMethodManager.showSoftInput(this, 0)

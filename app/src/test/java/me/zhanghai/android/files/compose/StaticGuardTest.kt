@@ -366,6 +366,24 @@ class StaticGuardTest {
     }
 
     @Test
+    fun noUnscopedGlobalScopeLaunches() {
+        // Every fire-and-forget animation helper must go through
+        // View.launchAnimation (lifecycle-bound when possible) instead of
+        // launching into GlobalScope directly.
+        val file = composeDir().parentFile.resolve("util/ViewExtensions.kt")
+        assertTrue("Missing ViewExtensions: ${file.path}", file.isFile)
+        val text = file.readText()
+        assertTrue(
+            "Unsafe animation wrappers must delegate to View.launchAnimation.",
+            text.contains("fun View.launchAnimation(")
+        )
+        assertTrue(
+            "Regressed to bare GlobalScope.launch(Dispatchers.Main.immediate).",
+            !text.contains("GlobalScope.launch(Dispatchers.Main.immediate)")
+        )
+    }
+
+    @Test
     fun listItems_useOnClickOverload() {
         // M3 1.5 deprecation hygiene: ListItem rows must use the onClick
         // overload (semantics + ripple for free) instead of wrapping ListItem
