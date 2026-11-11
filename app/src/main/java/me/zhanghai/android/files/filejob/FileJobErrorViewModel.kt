@@ -7,17 +7,19 @@ package me.zhanghai.android.files.filejob
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runInterruptible
 import me.zhanghai.android.files.provider.common.PosixFileStore
 import me.zhanghai.android.files.util.ActionState
+import me.zhanghai.android.files.util.CoroutineDispatchers
 import me.zhanghai.android.files.util.isFinished
 import me.zhanghai.android.files.util.isReady
 
-class FileJobErrorViewModel : ViewModel() {
+class FileJobErrorViewModel(
+    val dispatchers: CoroutineDispatchers = CoroutineDispatchers()
+) : ViewModel() {
     private val _remountState =
         MutableStateFlow<ActionState<PosixFileStore, Unit>>(ActionState.Ready())
     val remountState = _remountState.asStateFlow()
@@ -27,7 +29,7 @@ class FileJobErrorViewModel : ViewModel() {
             check(_remountState.value.isReady)
             _remountState.value = ActionState.Running(fileStore)
             _remountState.value = try {
-                runInterruptible(Dispatchers.IO) {
+                runInterruptible(dispatchers.io) {
                     fileStore.isReadOnly = false
                 }
                 ActionState.Success(fileStore, Unit)

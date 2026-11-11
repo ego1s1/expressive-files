@@ -156,17 +156,38 @@ class StaticGuardTest {
 
     @Test
     fun migratedViewModels_useInjectedDispatchers() {
-        // DI/testability P0 slice: TextEditorViewModel must honor the injected
+        // DI/testability P0 slice: migrated ViewModels must honor the injected
         // CoroutineDispatchers holder instead of hardcoding Dispatchers.IO /
-        // Dispatchers.Default. The ViewModel lives outside compose/, so resolve
-        // it from the compose dir's parent.
-        val file = composeDir().parentFile
-            .resolve("viewer/text/TextEditorViewModel.kt")
-        assertTrue(
-            "Missing migrated ViewModel: ${file.path}",
-            file.isFile
+        // Dispatchers.Default. These ViewModels live outside compose/, so
+        // resolve them from the compose dir's parent.
+        val base = composeDir().parentFile
+        val ioOnly = listOf(
+            "storage/EditFtpServerViewModel.kt",
+            "storage/EditSmbServerViewModel.kt",
+            "storage/EditSftpServerViewModel.kt",
+            "storage/EditWebDavServerViewModel.kt",
+            "filejob/FileJobErrorViewModel.kt"
         )
-        val text = file.readText()
+        for (relativePath in ioOnly) {
+            val file = base.resolve(relativePath)
+            assertTrue("Missing migrated ViewModel: ${file.path}", file.isFile)
+            val text = file.readText()
+            assertTrue(
+                "$relativePath must take a CoroutineDispatchers holder.",
+                text.contains("CoroutineDispatchers")
+            )
+            assertTrue(
+                "$relativePath must use dispatchers.io.",
+                text.contains("dispatchers.io")
+            )
+            assertTrue(
+                "$relativePath regressed to Dispatchers.IO.",
+                !text.contains("Dispatchers.IO")
+            )
+        }
+        val textFile = base.resolve("viewer/text/TextEditorViewModel.kt")
+        assertTrue("Missing migrated ViewModel: ${textFile.path}", textFile.isFile)
+        val text = textFile.readText()
         assertTrue(
             "TextEditorViewModel must take a CoroutineDispatchers holder.",
             text.contains("CoroutineDispatchers")

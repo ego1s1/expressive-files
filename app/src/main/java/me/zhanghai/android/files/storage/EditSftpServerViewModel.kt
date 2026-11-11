@@ -8,7 +8,6 @@ package me.zhanghai.android.files.storage
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import java8.nio.file.Path
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -17,11 +16,14 @@ import me.zhanghai.android.files.provider.common.newDirectoryStream
 import me.zhanghai.android.files.provider.common.readAllBytes
 import me.zhanghai.android.files.provider.common.size
 import me.zhanghai.android.files.util.ActionState
+import me.zhanghai.android.files.util.CoroutineDispatchers
 import me.zhanghai.android.files.util.isFinished
 import me.zhanghai.android.files.util.isReady
 import java.io.IOException
 
-class EditSftpServerViewModel : ViewModel() {
+class EditSftpServerViewModel(
+    val dispatchers: CoroutineDispatchers = CoroutineDispatchers()
+) : ViewModel() {
     private val _readPrivateKeyFileState =
         MutableStateFlow<ActionState<Path, String>>(ActionState.Ready())
     val readPrivateKeyFileState = _readPrivateKeyFileState.asStateFlow()
@@ -31,7 +33,7 @@ class EditSftpServerViewModel : ViewModel() {
             check(_readPrivateKeyFileState.value.isReady)
             _readPrivateKeyFileState.value = ActionState.Running(file)
             _readPrivateKeyFileState.value = try {
-                val text = runInterruptible(Dispatchers.IO) {
+                val text = runInterruptible(dispatchers.io) {
                     val size = file.size()
                     if (size > MAX_PRIVATE_KEY_FILE_SIZE) {
                         throw IOException("Private key file size $size is too large")
@@ -61,7 +63,7 @@ class EditSftpServerViewModel : ViewModel() {
             check(_connectState.value.isReady)
             _connectState.value = ActionState.Running(server)
             _connectState.value = try {
-                runInterruptible(Dispatchers.IO) {
+                runInterruptible(dispatchers.io) {
                     SftpServerAuthenticator.addTransientServer(server)
                     try {
                         val path = server.path
