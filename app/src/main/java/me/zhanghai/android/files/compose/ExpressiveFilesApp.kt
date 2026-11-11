@@ -878,6 +878,7 @@ fun ExpressiveFilesApp(
                 },
                 onDelete = { storage ->
                     runCatching { Storages.remove(storage) }
+                    settingsTick++
                 }
             )
 
