@@ -29,6 +29,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -126,16 +128,39 @@ private fun LocationRow(
     entry: DrawerEntryUi,
     onClick: () -> Unit
 ) {
+    val colorScheme = MaterialTheme.colorScheme
+    val containerColor = if (entry.selected) {
+        colorScheme.secondaryContainer
+    } else {
+        colorScheme.surfaceContainer
+    }
+    val contentColor = if (entry.selected) {
+        colorScheme.onSecondaryContainer
+    } else {
+        colorScheme.onSurface
+    }
+    val secondaryContentColor = if (entry.selected) {
+        colorScheme.onSecondaryContainer
+    } else {
+        colorScheme.onSurfaceVariant
+    }
     ListItem(
         onClick = onClick,
         content = {
             Text(
                 text = entry.title,
-                color = MaterialTheme.colorScheme.onSurface
+                color = contentColor
             )
         },
         supportingContent = entry.subtitle?.let { subtitle ->
-            { Text(subtitle, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            {
+                Text(
+                    subtitle,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    color = secondaryContentColor
+                )
+            }
         },
         leadingContent = {
             if (entry.iconRes != 0) {
@@ -146,12 +171,13 @@ private fun LocationRow(
             }
         },
         colors = ListItemDefaults.colors(
-            containerColor = MaterialTheme.colorScheme.surfaceContainer
+            containerColor = containerColor
         ),
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 2.dp)
             .clip(MaterialTheme.shapes.medium)
+            .semantics { selected = entry.selected }
     )
 }
 
