@@ -254,6 +254,32 @@ class StaticGuardTest {
     }
 
     @Test
+    fun listItems_useOnClickOverload() {
+        // M3 1.5 deprecation hygiene: ListItem rows must use the onClick
+        // overload (semantics + ripple for free) instead of wrapping ListItem
+        // in Modifier.clickable.
+        val base = composeDir()
+        val files = listOf(
+            "features/filelist/ListOptionsSheet.kt",
+            "features/filelist/SelectionOptionsSheet.kt",
+            "features/navigation/LocationsScreen.kt"
+        )
+        for (relativePath in files) {
+            val file = base.resolve(relativePath)
+            assertTrue("Missing file: ${file.path}", file.isFile)
+            val text = file.readText()
+            assertTrue(
+                "$relativePath must pass onClick to ListItem.",
+                text.contains("onClick = onClick")
+            )
+            assertTrue(
+                "$relativePath regressed to ListItem + Modifier.clickable.",
+                !text.contains(".clickable(")
+            )
+        }
+    }
+
+    @Test
     fun composeIo_useInjectedDispatchers() {
         // Non-VM dispatcher P0 slice: the Compose shell inlined
         // withContext(Dispatchers.IO) reads; the IO now lives in

@@ -5,7 +5,6 @@
 
 package me.zhanghai.android.files.compose.features.navigation
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -128,7 +127,13 @@ private fun LocationRow(
     onClick: () -> Unit
 ) {
     ListItem(
-        headlineContent = { Text(entry.title) },
+        onClick = onClick,
+        content = {
+            Text(
+                text = entry.title,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        },
         supportingContent = entry.subtitle?.let { subtitle ->
             { Text(subtitle, maxLines = 1, overflow = TextOverflow.Ellipsis) }
         },
@@ -147,7 +152,6 @@ private fun LocationRow(
             .fillMaxWidth()
             .padding(vertical = 2.dp)
             .clip(MaterialTheme.shapes.medium)
-            .clickable(onClick = onClick)
     )
 }
 

@@ -7,13 +7,11 @@ package me.zhanghai.android.files.compose.features.filelist
 
 import me.zhanghai.android.files.R
 import me.zhanghai.android.files.compose.theme.ExpressiveFilesPreview
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.ui.semantics.Role
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Clear
@@ -97,7 +95,13 @@ private fun SelectionOptionRow(
     onClick: () -> Unit
 ) {
     ListItem(
-        headlineContent = { Text(label) },
+        onClick = onClick,
+        content = {
+            Text(
+                text = label,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+        },
         leadingContent = { Icon(imageVector = icon, contentDescription = null) },
         colors = ListItemDefaults.colors(
             containerColor = MaterialTheme.colorScheme.surfaceContainerHigh
@@ -105,7 +109,6 @@ private fun SelectionOptionRow(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 56.dp)
-            .clickable(role = Role.Button, onClick = onClick)
     )
 }
 

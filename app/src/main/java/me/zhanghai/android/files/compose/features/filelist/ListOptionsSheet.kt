@@ -5,7 +5,6 @@
 
 package me.zhanghai.android.files.compose.features.filelist
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -144,10 +143,12 @@ private fun OptionRow(
     trailingContent: (@Composable () -> Unit)? = null
 ) {
     ListItem(
-        headlineContent = {
+        onClick = onClick,
+        content = {
             Text(
                 text = title,
-                style = MaterialTheme.typography.bodyLarge
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurface
             )
         },
         leadingContent = leadingContent,
@@ -161,7 +162,6 @@ private fun OptionRow(
         modifier = Modifier
             .fillMaxWidth()
             .heightIn(min = 56.dp)
-            .clickable(onClick = onClick)
     )
 }
 
