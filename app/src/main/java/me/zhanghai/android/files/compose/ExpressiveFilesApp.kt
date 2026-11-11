@@ -1542,17 +1542,6 @@ private fun openPath(
     viewModel.navigateTo(Bundle(), path)
 }
 
-private fun openFileIntent(context: Context, pathString: String) {
-    val path = runCatching { Paths.get(pathString) }.getOrNull() ?: return
-    runCatching {
-        context.startActivity(
-            Intent(Intent.ACTION_VIEW)
-                .setDataAndType(path.fileProviderUri, "*/*")
-                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        )
-    }
-}
-
 private fun shareFiles(context: Context, files: List<FileItem>) {
     if (files.isEmpty()) {
         return
