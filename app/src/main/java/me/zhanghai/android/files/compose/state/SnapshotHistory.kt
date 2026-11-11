@@ -45,3 +45,11 @@ class SnapshotHistory<T>(private val maxSize: Int = MAX_SNAPSHOTS) {
         const val MAX_SNAPSHOTS = 20
     }
 }
+
+/**
+ * Whether opening [targetPath] should push the current listing onto [history].
+ * Reopening the folder already on screen must not consume a back gesture with
+ * a no-op preview of the same list.
+ */
+fun shouldPushSnapshot(currentPath: String?, targetPath: String): Boolean =
+    currentPath != targetPath

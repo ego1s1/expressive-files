@@ -6,7 +6,9 @@
 package me.zhanghai.android.files.compose.state
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
@@ -72,5 +74,16 @@ class SnapshotHistoryTest {
         history.clear()
         assertNull(history.peek())
         assertEquals(0, history.size)
+    }
+
+    @Test
+    fun shouldPushSnapshot_skipsReopeningCurrentFolder() {
+        assertFalse(shouldPushSnapshot("/storage/emulated/0/Download", "/storage/emulated/0/Download"))
+    }
+
+    @Test
+    fun shouldPushSnapshot_allowsDescendAndFirstOpen() {
+        assertTrue(shouldPushSnapshot("/storage/emulated/0", "/storage/emulated/0/Download"))
+        assertTrue(shouldPushSnapshot(null, "/storage/emulated/0"))
     }
 }

@@ -141,6 +141,7 @@ import me.zhanghai.android.files.compose.state.mapFileListState
 import me.zhanghai.android.files.compose.state.putDefaultDirectory
 import me.zhanghai.android.files.compose.state.resetDefaultDirectory
 import me.zhanghai.android.files.compose.state.resetSettingsToDefaults
+import me.zhanghai.android.files.compose.state.shouldPushSnapshot
 import me.zhanghai.android.files.compose.theme.ExpressiveAccelerateEasing
 import me.zhanghai.android.files.compose.theme.ExpressiveDecelerateEasing
 import me.zhanghai.android.files.compose.theme.ExpressiveMotion
@@ -395,8 +396,12 @@ fun ExpressiveFilesApp(
     // SnapshotHistory.MAX_SNAPSHOTS so long sessions cannot grow it without limit.
     val history = remember { SnapshotHistory<FileListUiState>() }
 
-    fun pushListSnapshot() {
-        history.push(uiState)
+    fun pushListSnapshot(targetPath: String) {
+        // Reopening the current folder pushes nothing: the preview would be
+        // the list already on screen and the gesture would be a no-op.
+        if (shouldPushSnapshot(currentPath?.toString(), targetPath)) {
+            history.push(uiState)
+        }
     }
 
     fun popListSnapshot() {
@@ -793,7 +798,12 @@ fun ExpressiveFilesApp(
                     val file = filesByPath[entry.path] ?: return@SearchScreen
                     when {
                         file.isListable -> {
-                            openEntry(context, viewModel, file, onDescend = { pushListSnapshot() })
+                            openEntry(
+                                context,
+                                viewModel,
+                                file,
+                                onDescend = { pushListSnapshot(entry.path) }
+                            )
                             searchQuery = ""
                             route = ROUTE_FILES
                         }
@@ -802,7 +812,12 @@ fun ExpressiveFilesApp(
 
                         file.isEditableText() -> textEditorFile = file
 
-                        else -> openEntry(context, viewModel, file, onDescend = { pushListSnapshot() })
+                        else -> openEntry(
+                            context,
+                            viewModel,
+                            file,
+                            onDescend = { pushListSnapshot(entry.path) }
+                        )
                     }
                 },
                 onEntryLongClick = {},
@@ -812,7 +827,11 @@ fun ExpressiveFilesApp(
             ROUTE_LOCATIONS -> LocationsScreen(
                 state = navigationState,
                 onEntryClick = { entry ->
-                    openPath(viewModel, entry.id, onDescend = { pushListSnapshot() })
+                    openPath(
+                        viewModel,
+                        entry.id,
+                        onDescend = { pushListSnapshot(entry.id) }
+                    )
                     route = ROUTE_FILES
                 }
             )
@@ -848,7 +867,12 @@ fun ExpressiveFilesApp(
             ROUTE_SETTINGS_BOOKMARKS -> BookmarkSettingsScreen(
                 onBack = { route = ROUTE_SETTINGS },
                 onOpen = { bookmark ->
-                    openPath(viewModel, bookmark.path.toString(), onDescend = { pushListSnapshot() })
+                    val target = bookmark.path.toString()
+                    openPath(
+                        viewModel,
+                        target,
+                        onDescend = { pushListSnapshot(target) }
+                    )
                     route = ROUTE_FILES
                 },
                 onAddCurrent = {
@@ -932,7 +956,13 @@ fun ExpressiveFilesApp(
                     popListSnapshot()
                     viewModel.navigateUp()
                 },
-                onBreadcrumbClick = { crumb -> openPath(viewModel, crumb.path, onDescend = { pushListSnapshot() }) },
+                onBreadcrumbClick = { crumb ->
+                    openPath(
+                        viewModel,
+                        crumb.path,
+                        onDescend = { pushListSnapshot(crumb.path) }
+                    )
+                },
                 onEntryClick = { entry ->
                     val file = filesByPath[entry.path] ?: return@FileListScreen
                     if (selectedCount > 0) {
@@ -942,7 +972,12 @@ fun ExpressiveFilesApp(
                     } else if (file.isEditableText()) {
                         textEditorFile = file
                     } else {
-                        openEntry(context, viewModel, file, onDescend = { pushListSnapshot() })
+                        openEntry(
+                            context,
+                            viewModel,
+                            file,
+                            onDescend = { pushListSnapshot(entry.path) }
+                        )
                     }
                 },
                 onEntryLongClick = { entry ->
@@ -1199,7 +1234,12 @@ fun ExpressiveFilesApp(
         FileActionSheet(
             file = file,
             onOpen = {
-                openEntry(context, viewModel, file, onDescend = { pushListSnapshot() })
+                openEntry(
+                    context,
+                    viewModel,
+                    file,
+                    onDescend = { pushListSnapshot(file.path.toString()) }
+                )
                 actionTarget = null
             },
             onRename = {
