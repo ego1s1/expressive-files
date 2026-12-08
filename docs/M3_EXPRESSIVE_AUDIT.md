@@ -3,7 +3,7 @@
 **Snapshot:** 2026-11-05
 **Scope:** the Compose-first shell in `app/src/main/java/me/zhanghai/android/files/compose/**`
 (56 files, ~9,770 LOC), the shared theme, and the design contract documents.
-**Decision record:** Excellent intensity, Material3 1.5.0-rc01, minSdk 24, hybrid
+**Decision record:** Excellent intensity, Material3 1.5.0, minSdk 24, hybrid
 navigation, accessibility first, fully wired theming, screenshot + UI tests.
 
 ## Verdict
@@ -29,7 +29,7 @@ truthful settings, and documentation that promised APIs Material3 1.4.0 did not 
 
 These were checked against the cached artifacts, not assumed from the docs.
 
-| API | 1.4.0 | 1.5.0-rc01 |
+| API | 1.4.0 | 1.5.0 |
 |---|---|---|
 | `MotionScheme` interface | public | public |
 | `MotionScheme.expressive()` | internal (`expressive$material3`) | **public** |
@@ -49,7 +49,7 @@ upgrade removes the excuse: the theme now uses `MaterialExpressiveTheme` and
 
 | Finding | Resolution |
 |---|---|
-| Design doc demanded `ButtonGroup` / loading indicator that 1.4.0 did not ship | Upgraded to 1.5.0-rc01; expressive components are now available. |
+| Design doc demanded `ButtonGroup` / loading indicator that 1.4.0 did not ship | Upgraded to 1.5.0; expressive components are now available. |
 | No expressive motion scheme | `ExpressiveFilesTheme` uses `MaterialExpressiveTheme` + `MotionScheme.expressive()`. |
 | Custom motion specs were off-spec (`0.9/700`) | `ExpressiveMotion` now uses `0.8/380` spatial, `0.8/800` fast, `0.8/200` slow, `1.0/1600` effects. |
 | Fixed heights clipped at 200% font scale | File rows, top bars, search fields, sort rows, FAB menu rows and home headers now use `heightIn(min = …)`. |
@@ -145,8 +145,8 @@ A screen is M3 Expressive compliant when:
 
 ## Risks
 
-- **1.5.0-rc01 is a release candidate.** Pin it, keep the BOM for Compose UI/runtime,
-  and re-check the API surface before every upgrade. Deprecations already surfaced:
+- **1.5.0 is stable.** Pin it, keep the BOM for Compose UI/runtime, and re-check the
+  API surface before every upgrade. Deprecations already surfaced:
   `rememberModalBottomSheetState`, `ListItem` overload, `Icons.Filled.ArrowBack`,
   `Icons.Filled.KeyboardArrowRight`.
 - **MaterialExpressiveTheme affects built-in motion globally.** Verify dialogs and
@@ -155,7 +155,7 @@ A screen is M3 Expressive compliant when:
   use black for cards that need separation.
 - **Dynamic color can break brand assumptions.** Keep the seeded fallback palette
   reviewed and provide a dynamic-color toggle (now wired).
-- **Compose alpha backend + Material3 `1.5.0-rc01`** is a mixed-version pair. Compile
+- **Compose alpha backend + Material3 `1.5.0`** is a mixed-version pair. Compile
   and smoke-test before release; do not upgrade both blindly.
 - **minSdk moved from 23 to 24.** Material3 1.5 requires it. Android 5.0 is no longer
   supported; README, the test matrix and release notes must say Android 7.0+.

@@ -214,19 +214,18 @@ dependencies {
     implementation 'org.slf4j:slf4j-android:1.7.36'
 
     // Compose-first shell (Expressive Files fork)
-    // Alpha backend BOM: latest Compose UI/foundation/animation alphas paired with the
-    // pinned Material3 1.5.0-rc01 (still newer than any 1.5.0 alpha). Re-verify the mixed
-    // pair on every bump: compile, unit tests, lint and an API 24 smoke run.
+    // Alpha backend BOM: latest Compose UI/foundation/animation alphas paired with
+    // Material3 1.5.0 stable. Re-verify the mixed pair on every bump: compile, unit
+    // tests, lint and an API 24 smoke run.
     implementation platform('androidx.compose:compose-bom-alpha:2026.11.00')
     implementation 'androidx.compose.ui:ui'
     implementation 'androidx.compose.ui:ui-graphics'
     implementation 'androidx.compose.ui:ui-tooling-preview'
     implementation 'androidx.compose.foundation:foundation'
-    // Deliberately newer than the BOM: 1.5.0-rc01 exposes MotionScheme.expressive(),
-    // ButtonGroup, LoadingIndicator, SplitButton, FloatingToolbar and MaterialShapes.
-    // Verified 2026-11-07: 1.5.0-rc01 is still the newest M3 release (newer than any
-    // 1.5.0 alpha), and the stable BOM 2026.09.00 remains the newest stable BOM.
-    implementation 'androidx.compose.material3:material3:1.5.0-rc01'
+    // Deliberately newer than the stable BOM: Material3 1.5.0 exposes
+    // MotionScheme.expressive(), ButtonGroup, LoadingIndicator, SplitButton,
+    // FloatingToolbar and MaterialShapes.
+    implementation 'androidx.compose.material3:material3:1.5.0'
     implementation 'androidx.compose.material:material-icons-core'
     // Extended set for the settings iconography; R8 strips the unused vectors in release.
     implementation 'androidx.compose.material:material-icons-extended'

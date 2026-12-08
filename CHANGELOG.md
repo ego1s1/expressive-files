@@ -60,7 +60,7 @@ declared when the first standalone build is tagged.
 - Navigation pill selection color follows the expressive effects motion spec.
 - Dependencies: Compose backend on the alpha BOM (`2026.11.00`), activity
   `1.14.0-alpha03`, lifecycle `2.12.0-alpha05`, sshj `0.41.2`, guava
-  `33.8.0-android`, Robolectric `4.17`. Material3 stays pinned to `1.5.0-rc01`,
+  `33.8.0-android`, Robolectric `4.17`. Material3 stays pinned to `1.5.0`,
   still the newest M3 release.
 - Version bumped to `1.1.0-alpha01` (versionCode 2).
 
@@ -86,7 +86,7 @@ declared when the first standalone build is tagged.
 
 ### Changed
 
-- Material3 upgraded to 1.5.0-rc01; minimum SDK is now 24.
+- Material3 upgraded to 1.5.0; minimum SDK is now 24.
 - All shipping Compose strings are externalized in `strings_compose.xml`.
 - Selection is exposed with a check icon and semantics, not only a container color.
 - File rows, bars and sheets grow with font scale instead of clipping.

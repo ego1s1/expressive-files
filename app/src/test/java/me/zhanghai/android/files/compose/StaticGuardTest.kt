@@ -486,7 +486,7 @@ class StaticGuardTest {
     @Test
     fun bomTriple_staysCoordinated() {
         // BOM coordination P0 slice: the mixed pair only works as a triple
-        // (alpha BOM + explicit M3 RC + activity/lifecycle alphas). A drive-by
+        // (alpha BOM + explicit M3 + activity/lifecycle alphas). A drive-by
         // "upgrade" to the stable BOM would silently drop the expressive APIs
         // the theme depends on (MotionScheme.expressive(), ButtonGroup,
         // LoadingIndicator, SplitButton, MaterialShapes).
@@ -501,8 +501,8 @@ class StaticGuardTest {
             text.contains("androidx.compose:compose-bom-alpha:2026.11.00")
         )
         assertTrue(
-            "Explicit Material3 RC pin missing; it must stay newer than any BOM.",
-            text.contains("androidx.compose.material3:material3:1.5.0-rc01")
+            "Explicit Material3 pin missing; it must stay newer than any BOM.",
+            text.contains("androidx.compose.material3:material3:1.5.0")
         )
         assertTrue(
             "Coordinated activity-compose alpha missing.",

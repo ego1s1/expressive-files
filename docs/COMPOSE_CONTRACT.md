@@ -7,7 +7,7 @@ Read this before writing code. This is a parallel build: **file ownership is str
 - Kotlin 2.4.20, AGP 9.4.1, minSdk 24, compileSdk 37
 - `androidx.compose:compose-bom-alpha:2026.11.00` (alpha backend paired with the
   pinned M3 RC below; stable `2026.09.00` remains the newest stable BOM)
-- `androidx.compose.material3:material3:1.5.0-rc01` pinned explicitly (first-party
+- `androidx.compose.material3:material3:1.5.0` pinned explicitly (first-party
   expressive APIs; deliberately newer than any BOM-pinned M3)
 - activity-compose, lifecycle-runtime/viewmodel-compose (no navigation-compose;
   routing is a manual string router in `ExpressiveFilesApp.kt`)
@@ -31,8 +31,8 @@ Read this before writing code. This is a parallel build: **file ownership is str
 1. **Only edit files inside your assignment globs.** Never reformat or touch
    existing layouts, activities, adapters, themes, or `app/build.gradle`.
 2. **No new dependencies without an explicit decision record.** The Material3
-   `1.5.0-rc01` pin is approved; do not add others ad hoc.
-3. Material3 **1.5.0-rc01** is the ceiling. Prefer first-party expressive APIs:
+   `1.5.0` pin is approved; do not add others ad hoc.
+3. Material3 **1.5.0** is the ceiling. Prefer first-party expressive APIs:
    `MaterialExpressiveTheme`, `MotionScheme.expressive()`, `ButtonGroup`,
    `LoadingIndicator`, `FloatingActionButtonMenu`, `SplitButton`, `MaterialShapes`.
    Do not use APIs from 1.6+ or replace a first-party component with a bespoke one

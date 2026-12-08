@@ -7,7 +7,7 @@ compileSdk 37.
 
 - JDK 21 (`JAVA_HOME` must point to it)
 - Android SDK 37, build-tools 37.0.0, NDK 27.2.12479018
-- Material3 is pinned to `1.5.0-rc01`; do not rely on the Compose BOM for it. The
+- Material3 is pinned to `1.5.0`; do not rely on the Compose BOM for it. The
   Compose backend tracks the alpha BOM (`compose-bom-alpha:2026.11.00`).
 
 ## Versioning
@@ -147,8 +147,9 @@ publishing.
 
 ## Known release constraints
 
-- Material3 `1.5.0-rc01` is a release candidate. Pin it, review the diff on each
-  upgrade, and keep the Compose BOM at 2026.11.00 until the next coordinated bump.
+- Material3 `1.5.0` is stable. Pin it and review the diff on each upgrade; the
+  Compose backend BOM remains alpha (`2026.11.00`) on purpose until the next
+  coordinated bump.
 - Coordinated Compose bump procedure (all three move together or not at all):
   1. `androidx.compose:compose-bom-alpha`, `material3`, and the
      `activity-compose` / `lifecycle-*-compose` alphas in `app/build.gradle`.
